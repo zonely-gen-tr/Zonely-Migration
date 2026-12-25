@@ -6,7 +6,7 @@ Move your community to an existing Zonely site from your browser.
 
 **[Download the migration tool](https://github.com/zonely-gen-tr/Zonely-Migration/releases/latest/download/zonely-migration.zip)** &nbsp; · &nbsp; [Supported sources](#supported-sources) &nbsp; · &nbsp; [Release notes](https://github.com/zonely-gen-tr/Zonely-Migration/releases) &nbsp; · &nbsp; [License](LICENSE)
 
-![The Zonely Migration wizard showing the Crafter storefront and optional token fields](docs/preview.png)
+![The Zonely Migration wizard with Tebex selected as the source](docs/wizard.png)
 
 </div>
 
@@ -51,13 +51,14 @@ The records available for import depend on the source, its API permissions and t
 
 | Source | What to prepare |
 | --- | --- |
-| Crafter | Store address. A Crafter Apps token is required for private member and order data. |
-| LeaderOS | Site address and API key. Add a compatible `history.json` if available. |
 | Tebex | Store address and Headless token. |
 | PayNow | Store address and a credential in `Store ID:API Key` format. |
-| MineStoreCMS | Store address and API key. |
 | CraftingStore | API token or a compatible JSON export. |
-| Azuriom, NamelessMC, Minexon, Blysis | A compatible JSON export for the selected platform. |
+| MineStoreCMS | Store address and API key. |
+| Azuriom, NamelessMC | A compatible JSON export for the selected platform. |
+| LeaderOS | Site address and API key. Add a compatible `history.json` if available. |
+| Minexon, Blysis | A compatible JSON export for the selected platform. |
+| Crafter | Store address. A Crafter Apps token is required for private member and order data. |
 | Custom website | Choose **JSON** and download the example in the wizard to match the expected structure. |
 
 Each JSON input can be up to 12 MiB. Keep exports and API credentials private. Never upload database dumps, access codes or tokens to this repository.

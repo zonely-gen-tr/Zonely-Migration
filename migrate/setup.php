@@ -5,7 +5,19 @@ ini_set('display_errors', '0');
 ini_set('zend.exception_ignore_args', '1');
 umask(0077);
 define('ZM_ROOT', dirname(__DIR__));
-const ZM_SOURCES = ['crafter','leaderos','tebex','paynow','craftingstore','minestorecms','azuriom','namelessmc','minexon','blysis','custom'];
+const ZM_SOURCES = [
+    'tebex' => 'Tebex',
+    'paynow' => 'PayNow',
+    'craftingstore' => 'CraftingStore',
+    'minestorecms' => 'MineStoreCMS',
+    'azuriom' => 'Azuriom',
+    'namelessmc' => 'NamelessMC',
+    'leaderos' => 'LeaderOS',
+    'minexon' => 'Minexon',
+    'blysis' => 'Blysis',
+    'crafter' => 'Crafter',
+    'custom' => 'JSON',
+];
 const ZM_LIMIT = 67108864;
 
 function check(bool $ok, string $message): void
@@ -186,7 +198,7 @@ function serve(): void
             $data = requestData();
             $provider = $data['provider'] ?? '';
             $host = strtolower($data['host'] ?? '');
-            check(in_array($provider, ZM_SOURCES, true) && domainAllowed($host), 'Check your source and domain.');
+            check(is_string($provider) && isset(ZM_SOURCES[$provider]) && domainAllowed($host), 'Check your source and domain.');
             installedSite($private);
             eraseDraft($folder);
             check(mkdir($folder.'/media', 0700, true), 'Private directory is not writable.');
@@ -4483,7 +4495,7 @@ function renderWizard(string $nonce): void
 <h1><?= tr('Choose your source', 'Kaynağınızı seçin') ?></h1>
 <label for="provider"><?= tr('Platform', 'Yazılım') ?></label>
 <select class="form-control form-control-solid" id="provider">
-<?php foreach (array_combine(ZM_SOURCES, ['Crafter','LeaderOS','Tebex','PayNow','CraftingStore','MineStoreCMS','Azuriom','NamelessMC','Minexon','Blysis','JSON']) as $slug => $name):?>
+<?php foreach (ZM_SOURCES as $slug => $name):?>
 <option value="<?= $slug ?>"><?= $name ?></option>
 <?php endforeach; ?>
 </select>
