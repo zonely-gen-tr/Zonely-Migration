@@ -14,7 +14,7 @@ Move your community to an existing Zonely site from your browser.
 
 Install Zonely on the destination domain and open the site once to check its license. The wizard uses the database connection already configured for that installation. You can run it with a hosting file manager such as Plesk or cPanel. No terminal, Node.js or Composer installation is required.
 
-- Use HTTPS and a current browser. The wizard follows your browser language and supports English and Turkish.
+- Use HTTPS and a current browser. The wizard automatically selects a [supported language](#languages) from your browser preferences.
 - Use 64-bit PHP 8.1 or later with PDO MySQL, Sodium, mbstring and DOM. Remote stores also require cURL and outbound HTTPS access.
 - Make sure PHP can write to the site's private directory and image folder. Keep the private directory outside the web root.
 - Back up the destination database and images. Try a small transfer on a staging site before importing live orders or member data.
@@ -62,6 +62,14 @@ The records available for import depend on the source, its API permissions and t
 | Custom website | Choose **JSON** and download the example in the wizard to match the expected structure. |
 
 Each JSON input can be up to 12 MiB. Keep exports and API credentials private. Never upload database dumps, access codes or tokens to this repository.
+
+## Languages
+
+The wizard reads your browser’s preferred languages in order of priority. For example, a browser set to Canadian French opens the French interface. When none of the preferred languages are available, the wizard uses English. Arabic uses a right-to-left layout.
+
+All 20 languages are bundled into the download. Language selection works locally, without translation services. It only changes the wizard interface. Imported store content keeps its original language.
+
+العربية · Čeština · Deutsch · English · Español · Français · हिन्दी · Magyar · Italiano · 日本語 · Norsk bokmål · Nederlands · Polski · Português (Brasil) · Română · Русский · Svenska · Türkçe · Tiếng Việt · 简体中文
 
 ## After verification
 

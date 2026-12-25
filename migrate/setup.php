@@ -26,10 +26,1622 @@ function check(bool $ok, string $message): void
         throw new DomainException($message);
     }
 }
-function tr(string $english, string $turkish): string
+const ZM_TEXT = [
+    'ar' => [
+        'verify' => 'تحقّق من الوصول',
+        'instruction' => 'افتح المجلد الخاص بجوار مجلد الموقع في مدير الملفات. انسخ رمز الاستخدام الواحد من',
+        'code' => 'رمز الوصول',
+        'choose' => 'اختر المصدر',
+        'platform' => 'المنصة',
+        'address' => 'عنوان الموقع السابق',
+        'file' => 'ملف التصدير',
+        'example' => 'تنزيل مثال',
+        'optional' => 'اختياري',
+        'fromFile' => 'استيراد من ملف',
+        'destination' => 'إعدادات الموقع الوجهة',
+        'game' => 'اللعبة',
+        'editor' => 'اسم مستخدم المحرر',
+        'first' => 'أول حساب تم إنشاؤه',
+        'review' => 'راجع عملية النقل',
+        'pricing' => 'حدّد الأسعار بأرصدة الموقع. اضبط أوامر التسليم والأدوار من لوحة التحكم بعد الاستيراد.',
+        'manual' => 'راجعت الأسعار وسأضبط التسليم والأدوار.',
+        'backup' => 'أنشأت نسخة احتياطية من قاعدة البيانات والصور. أوافق على استيراد البيانات وحذف الأداة بعد نجاح التحقق.',
+        'verified' => 'تم التحقق من النقل',
+        'close' => 'إغلاق',
+        'back' => 'السابق',
+        'next' => 'التالي',
+        'preview' => 'معاينة',
+        'check' => 'التحقق من النقل',
+        'visit' => 'فتح الموقع',
+        'crafter' => 'رمز Crafter Apps (اختياري)',
+        'api' => 'مفتاح API',
+        'scope' => 'بدون رمز يُستورد المحتوى العام فقط. يتطلب استيراد الحسابات والطلبات صلاحية الوصول.',
+        'json' => 'تحقّق من ملف JSON وعنوان المصدر.',
+        'domain' => 'أدخل اسم النطاق السابق فقط.',
+        'size' => 'اختر ملف JSON بحجم لا يتجاوز 12 MiB.',
+        'reading' => 'جارٍ قراءة المصدر…',
+        'members' => 'الأعضاء',
+        'categories' => 'الفئات',
+        'products' => 'المنتجات',
+        'orders' => 'الطلبات',
+        'images' => 'الصور',
+        'reviewWarnings' => 'مراجعة التحذيرات',
+        'importing' => 'جارٍ الاستيراد…',
+        'checking' => 'جارٍ التحقق…',
+        'records' => 'السجلات التي تم التحقق منها',
+        'warnings' => 'التحذيرات',
+        'removed' => 'حُذف مجلد migrate. افحص الموقع قبل إعادة فتح المتجر.',
+        'kept' => 'حُذفت الأداة وبقي مجلد migrate والملفات الأخرى في مكانها.',
+        'locked' => 'اكتمل الاستيراد وأُقفلت الأداة. احذف migrate/setup.php من مدير الملفات.',
+        'import' => 'بدء الاستيراد',
+        'install' => 'ثبّت Zonely وضع مجلد migrate بجوار index.php.',
+        'https' => 'افتح الصفحة عبر HTTPS.',
+        'completed' => 'اكتمل النقل. احذف migrate/setup.php.',
+        'reload' => 'أعد تحميل الصفحة.',
+        'invalid' => 'الرمز غير صحيح أو منتهي الصلاحية.',
+        'auth' => 'تحقّق من صلاحية الوصول أولًا.',
+        'failure' => 'تحقّق من التثبيت وبيانات المصدر والاتصال بقاعدة البيانات.',
+        'license' => 'افتح موقعك لتحديث الترخيص ثم عد إلى هنا.',
+        'request' => 'تعذّر إكمال الطلب. تحقّق من حدود PHP وأعد تحميل الصفحة.',
+        'other' => 'أخرى',
+        'headless' => 'رمز Headless',
+        'storeId' => 'معرّف المتجر',
+        'sourceError' => 'تحقّق من عنوان المصدر ومفتاح API وصلاحيات الوصول.',
+        'permission' => 'تحقّق من أذونات الملفات والمجلدات.',
+        'price' => 'أدخل أسعار المنتجات بأعداد صحيحة من أرصدة الموقع.',
+        'conflict' => 'تحقّق من تعارض السجلات.',
+        'confirm' => 'راجع البيانات وأكّد النسخة الاحتياطية.',
+        'mapping' => 'تحقّق من مطابقة السجلات.',
+        'image' => 'الصورة مفقودة أو غير صالحة.',
+        'access' => 'تحقّق من صلاحية الوصول إلى المحتوى.',
+        'skipped' => 'بعض بيانات المصدر غير متاحة أو ناقصة.',
+        'delivery' => 'تحقّق من إعدادات التسليم والأدوار.',
+        'reset' => 'يجب إعادة تعيين كلمة المرور.',
+        'balance' => 'تحقّق من الرصيد وتحويله إلى أرصدة الموقع.',
+        'owner' => 'تحقّق من اسم مستخدم المحرر.',
+        'changed' => 'تغيّر المصدر. أنشئ معاينة جديدة.',
+        'restart' => 'أعد بدء النقل.',
+        'limits' => 'بلغت حد النقل. تحقّق من حجم الملف.',
+        'language' => 'تُستخدم اللغة الافتراضية.',
+    ],
+    'cs' => [
+        'verify' => 'Ověřte přístup',
+        'instruction' => 'Ve správci souborů otevřete soukromou složku vedle adresáře webu. Zkopírujte jednorázový kód ze souboru',
+        'code' => 'Přístupový kód',
+        'choose' => 'Vyberte zdroj',
+        'platform' => 'Platforma',
+        'address' => 'Adresa původního webu',
+        'file' => 'Soubor exportu',
+        'example' => 'Stáhnout ukázku',
+        'optional' => 'volitelné',
+        'fromFile' => 'Importovat ze souboru',
+        'destination' => 'Nastavení cílového webu',
+        'game' => 'Hra',
+        'editor' => 'Uživatelské jméno redaktora',
+        'first' => 'První účet',
+        'review' => 'Zkontrolujte přenos',
+        'pricing' => 'Zadejte ceny v kreditech webu. Po importu nastavte v panelu příkazy pro doručení a role.',
+        'manual' => 'Ceny jsou zkontrolované. Nastavím doručení a role.',
+        'backup' => 'Mám zálohu databáze a obrázků. Importovat data a po úspěšném ověření nástroj odstranit.',
+        'verified' => 'Přenos ověřen',
+        'close' => 'Zavřít',
+        'back' => 'Zpět',
+        'next' => 'Další',
+        'preview' => 'Náhled',
+        'check' => 'Ověřit přenos',
+        'visit' => 'Přejít na web',
+        'crafter' => 'Token Crafter Apps (volitelné)',
+        'api' => 'Klíč API',
+        'scope' => 'Bez tokenu se importuje pouze veřejný obsah. Účty a objednávky vyžadují oprávnění.',
+        'json' => 'Zkontrolujte soubor JSON a adresu zdroje.',
+        'domain' => 'Zadejte pouze původní doménu.',
+        'size' => 'Vyberte soubor JSON do 12 MiB.',
+        'reading' => 'Načítání zdroje…',
+        'members' => 'Členové',
+        'categories' => 'Kategorie',
+        'products' => 'Produkty',
+        'orders' => 'Objednávky',
+        'images' => 'Obrázky',
+        'reviewWarnings' => 'Zobrazit upozornění',
+        'importing' => 'Importování…',
+        'checking' => 'Kontrola…',
+        'records' => 'Ověřené záznamy',
+        'warnings' => 'Upozornění',
+        'removed' => 'Složka migrate byla odstraněna. Před otevřením obchodu zkontrolujte web.',
+        'kept' => 'Nástroj byl odstraněn. Složka migrate a ostatní soubory zůstaly zachovány.',
+        'locked' => 'Import dokončen. Nástroj je uzamčen. Ve správci souborů odstraňte migrate/setup.php.',
+        'import' => 'Importovat',
+        'install' => 'Nainstalujte Zonely a umístěte složku migrate vedle index.php.',
+        'https' => 'Otevřete stránku přes HTTPS.',
+        'completed' => 'Přenos dokončen. Odstraňte migrate/setup.php.',
+        'reload' => 'Obnovte stránku.',
+        'invalid' => 'Neplatný kód nebo kód po vypršení platnosti.',
+        'auth' => 'Nejprve ověřte přístup.',
+        'failure' => 'Zkontrolujte instalaci, zdrojová data a připojení k databázi.',
+        'license' => 'Otevřete web pro obnovení licence a pak se sem vraťte.',
+        'request' => 'Požadavek selhal. Zkontrolujte limity PHP a obnovte stránku.',
+        'other' => 'Jiná',
+        'headless' => 'Token Headless',
+        'storeId' => 'ID obchodu',
+        'sourceError' => 'Zkontrolujte zdrojovou adresu, klíč API a oprávnění.',
+        'permission' => 'Zkontrolujte oprávnění souborů a složek.',
+        'price' => 'Ceny zadejte v celých kreditech.',
+        'conflict' => 'Zkontrolujte konflikty záznamů.',
+        'confirm' => 'Zkontrolujte data a potvrďte zálohu.',
+        'mapping' => 'Zkontrolujte přiřazení záznamů.',
+        'image' => 'Obrázek chybí nebo je neplatný.',
+        'access' => 'Zkontrolujte přístup k obsahu.',
+        'skipped' => 'Některá zdrojová data chybí nebo jsou neúplná.',
+        'delivery' => 'Zkontrolujte doručení a role.',
+        'reset' => 'Heslo je nutné obnovit.',
+        'balance' => 'Zkontrolujte zůstatek a převod na kredity.',
+        'owner' => 'Zkontrolujte uživatelské jméno redaktora.',
+        'changed' => 'Zdroj se změnil. Obnovte náhled.',
+        'restart' => 'Spusťte přenos znovu.',
+        'limits' => 'Dosažen limit přenosu. Zkontrolujte velikost souboru.',
+        'language' => 'Používá se výchozí jazyk.',
+    ],
+    'de' => [
+        'verify' => 'Zugriff bestätigen',
+        'instruction' => 'Öffne im Dateimanager den privaten Ordner neben dem Webverzeichnis. Kopiere den Einmalcode aus',
+        'code' => 'Zugangscode',
+        'choose' => 'Quelle auswählen',
+        'platform' => 'Plattform',
+        'address' => 'Bisherige Website',
+        'file' => 'Exportdatei',
+        'example' => 'Beispiel herunterladen',
+        'optional' => 'optional',
+        'fromFile' => 'Datei importieren',
+        'destination' => 'Einstellungen der Zielseite',
+        'game' => 'Spiel',
+        'editor' => 'Benutzername der Redaktion',
+        'first' => 'Erstes Konto',
+        'review' => 'Übertragung prüfen',
+        'pricing' => 'Gib die Preise in Credits an. Richte Lieferbefehle und Rollen nach dem Import im Dashboard ein.',
+        'manual' => 'Ich habe die Preise geprüft und werde Lieferung und Rollen einrichten.',
+        'backup' => 'Datenbank und Bilder sind gesichert. Daten importieren und das Werkzeug nach erfolgreicher Prüfung entfernen.',
+        'verified' => 'Übertragung bestätigt',
+        'close' => 'Schließen',
+        'back' => 'Zurück',
+        'next' => 'Weiter',
+        'preview' => 'Vorschau',
+        'check' => 'Übertragung prüfen',
+        'visit' => 'Zur Website',
+        'crafter' => 'Crafter Apps-Token (optional)',
+        'api' => 'API-Schlüssel',
+        'scope' => 'Ohne Token werden nur öffentliche Inhalte importiert. Konten und Bestellungen erfordern eine Freigabe.',
+        'json' => 'Prüfe die JSON-Datei und die Quelladresse.',
+        'domain' => 'Gib nur die alte Domain ein.',
+        'size' => 'Wähle eine JSON-Datei bis 12 MiB.',
+        'reading' => 'Quelle wird gelesen…',
+        'members' => 'Mitglieder',
+        'categories' => 'Kategorien',
+        'products' => 'Produkte',
+        'orders' => 'Bestellungen',
+        'images' => 'Bilder',
+        'reviewWarnings' => 'Warnungen prüfen',
+        'importing' => 'Import läuft…',
+        'checking' => 'Prüfung läuft…',
+        'records' => 'Geprüfte Einträge',
+        'warnings' => 'Warnungen',
+        'removed' => 'Der Ordner migrate wurde gelöscht. Prüfe die Website vor dem Öffnen des Shops.',
+        'kept' => 'Das Werkzeug wurde entfernt. Der Ordner migrate und die übrigen Dateien bleiben erhalten.',
+        'locked' => 'Import abgeschlossen. Das Werkzeug ist gesperrt. Lösche migrate/setup.php im Dateimanager.',
+        'import' => 'Importieren',
+        'install' => 'Installiere Zonely und lege den Ordner migrate neben index.php ab.',
+        'https' => 'Öffne die Seite über HTTPS.',
+        'completed' => 'Übertragung abgeschlossen. Lösche migrate/setup.php.',
+        'reload' => 'Lade die Seite neu.',
+        'invalid' => 'Der Code ist falsch oder abgelaufen.',
+        'auth' => 'Bestätige zuerst den Zugriff.',
+        'failure' => 'Prüfe Installation, Quelldaten und Datenbankverbindung.',
+        'license' => 'Öffne deine Website zum Aktualisieren der Lizenz und kehre dann hierher zurück.',
+        'request' => 'Anfrage fehlgeschlagen. Prüfe die PHP-Limits und lade die Seite neu.',
+        'other' => 'Sonstige',
+        'headless' => 'Headless-Token',
+        'storeId' => 'Shop-ID',
+        'sourceError' => 'Prüfe Quelladresse, API-Schlüssel und Zugriffsrechte.',
+        'permission' => 'Prüfe die Datei- und Ordnerrechte.',
+        'price' => 'Gib die Preise in ganzen Credits an.',
+        'conflict' => 'Prüfe die Einträge auf Konflikte.',
+        'confirm' => 'Prüfe die Daten und bestätige die Sicherung.',
+        'mapping' => 'Prüfe die Zuordnung der Einträge.',
+        'image' => 'Bild fehlt oder ist ungültig.',
+        'access' => 'Prüfe den Zugriff auf diesen Inhalt.',
+        'skipped' => 'Einige Quelldaten fehlen oder sind unvollständig.',
+        'delivery' => 'Prüfe Liefer- und Rolleneinstellungen.',
+        'reset' => 'Das Passwort muss zurückgesetzt werden.',
+        'balance' => 'Prüfe Guthaben und Umrechnung in Credits.',
+        'owner' => 'Prüfe den Benutzernamen der Redaktion.',
+        'changed' => 'Die Quelle wurde geändert. Erstelle eine neue Vorschau.',
+        'restart' => 'Starte die Übertragung neu.',
+        'limits' => 'Übertragungslimit erreicht. Prüfe die Dateigröße.',
+        'language' => 'Die Standardsprache wird verwendet.',
+    ],
+    'en' => [
+        'verify' => 'Verify access',
+        'instruction' => 'In File Manager, open the private folder beside the web root. Copy the one-time code from',
+        'code' => 'Access code',
+        'choose' => 'Choose your source',
+        'platform' => 'Platform',
+        'address' => 'Previous site address',
+        'file' => 'Site export',
+        'example' => 'Download an example',
+        'optional' => 'optional',
+        'fromFile' => 'Use a file export',
+        'destination' => 'Destination settings',
+        'game' => 'Game',
+        'editor' => 'Editor username',
+        'first' => 'First installed account',
+        'review' => 'Review the transfer',
+        'pricing' => 'Set prices in site credits. Configure delivery commands and roles in the dashboard after import.',
+        'manual' => 'I reviewed the prices and will configure delivery and roles.',
+        'backup' => 'I backed up the database and images. Import the data and remove the tool on success.',
+        'verified' => 'Transfer verified',
+        'close' => 'Close',
+        'back' => 'Back',
+        'next' => 'Next',
+        'preview' => 'Preview',
+        'check' => 'Check transfer',
+        'visit' => 'Go to site',
+        'crafter' => 'Crafter Apps token (optional)',
+        'api' => 'API key',
+        'scope' => 'Without a token, only public content is imported. Accounts and orders require authorization.',
+        'json' => 'Check the JSON file and source address.',
+        'domain' => 'Enter only the old domain.',
+        'size' => 'Select a JSON file up to 12 MiB.',
+        'reading' => 'Reading source…',
+        'members' => 'Members',
+        'categories' => 'Categories',
+        'products' => 'Products',
+        'orders' => 'Orders',
+        'images' => 'Images',
+        'reviewWarnings' => 'Review warnings',
+        'importing' => 'Importing…',
+        'checking' => 'Checking…',
+        'records' => 'Verified records',
+        'warnings' => 'Warnings',
+        'removed' => 'The migrate folder was removed. Check your site before reopening the store.',
+        'kept' => 'The tool was removed. The migrate folder and its other files were kept.',
+        'locked' => 'Import complete. The tool is locked. Delete migrate/setup.php in File Manager.',
+        'import' => 'Import',
+        'install' => 'Install Zonely and place the migrate folder next to index.php.',
+        'https' => 'Open this page over HTTPS.',
+        'completed' => 'Transfer complete. Remove migrate/setup.php.',
+        'reload' => 'Reload the page.',
+        'invalid' => 'Incorrect or expired code.',
+        'auth' => 'Verify your access first.',
+        'failure' => 'Check the installation, source data and database connection.',
+        'license' => 'Open your site to refresh its license, then return here.',
+        'request' => 'Request failed. Check the PHP limits and reload.',
+        'other' => 'Other',
+        'headless' => 'Headless token',
+        'storeId' => 'Store ID',
+        'sourceError' => 'Check the source address, API key and access permissions.',
+        'permission' => 'Check file and folder permissions.',
+        'price' => 'Review the product prices in whole credits.',
+        'conflict' => 'Check for conflicting records.',
+        'confirm' => 'Review the data and confirm your backup.',
+        'mapping' => 'Check the record mapping.',
+        'image' => 'Image missing or invalid.',
+        'access' => 'Check access to this content.',
+        'skipped' => 'Some source data is unavailable or incomplete.',
+        'delivery' => 'Check delivery and role settings.',
+        'reset' => 'A password reset is required.',
+        'balance' => 'Review the balance and credit conversion.',
+        'owner' => 'Check the editor username.',
+        'changed' => 'The source changed. Generate a new preview.',
+        'restart' => 'Start the transfer again.',
+        'limits' => 'Transfer limit reached. Check the file size.',
+        'language' => 'Using the default language.',
+    ],
+    'es' => [
+        'verify' => 'Verifica tu acceso',
+        'instruction' => 'En el gestor de archivos, abre la carpeta privada junto al directorio web. Copia el código de un solo uso de',
+        'code' => 'Código de acceso',
+        'choose' => 'Elige el origen',
+        'platform' => 'Plataforma',
+        'address' => 'Dirección del sitio anterior',
+        'file' => 'Archivo exportado',
+        'example' => 'Descargar ejemplo',
+        'optional' => 'opcional',
+        'fromFile' => 'Importar desde un archivo',
+        'destination' => 'Ajustes del sitio de destino',
+        'game' => 'Juego',
+        'editor' => 'Usuario del editor',
+        'first' => 'Primera cuenta creada',
+        'review' => 'Revisa la transferencia',
+        'pricing' => 'Indica los precios en créditos del sitio. Configura los comandos de entrega y los roles en el panel tras la importación.',
+        'manual' => 'He revisado los precios y configuraré la entrega y los roles.',
+        'backup' => 'He guardado una copia de la base de datos y las imágenes. Importar y eliminar la herramienta si la operación tiene éxito.',
+        'verified' => 'Transferencia verificada',
+        'close' => 'Cerrar',
+        'back' => 'Atrás',
+        'next' => 'Siguiente',
+        'preview' => 'Vista previa',
+        'check' => 'Verificar transferencia',
+        'visit' => 'Ir al sitio',
+        'crafter' => 'Token de Crafter Apps (opcional)',
+        'api' => 'Clave API',
+        'scope' => 'Sin token solo se importa el contenido público. Las cuentas y los pedidos requieren autorización.',
+        'json' => 'Revisa el archivo JSON y la dirección de origen.',
+        'domain' => 'Introduce solo el dominio anterior.',
+        'size' => 'Selecciona un archivo JSON de hasta 12 MiB.',
+        'reading' => 'Leyendo el origen…',
+        'members' => 'Miembros',
+        'categories' => 'Categorías',
+        'products' => 'Productos',
+        'orders' => 'Pedidos',
+        'images' => 'Imágenes',
+        'reviewWarnings' => 'Revisar avisos',
+        'importing' => 'Importando…',
+        'checking' => 'Verificando…',
+        'records' => 'Registros verificados',
+        'warnings' => 'Avisos',
+        'removed' => 'Se eliminó la carpeta migrate. Revisa el sitio antes de reabrir la tienda.',
+        'kept' => 'Se eliminó la herramienta. Se conservaron la carpeta migrate y los demás archivos.',
+        'locked' => 'Importación completa. La herramienta está bloqueada. Elimina migrate/setup.php desde el gestor de archivos.',
+        'import' => 'Importar',
+        'install' => 'Instala Zonely y coloca la carpeta migrate junto a index.php.',
+        'https' => 'Abre la página con HTTPS.',
+        'completed' => 'Transferencia completa. Elimina migrate/setup.php.',
+        'reload' => 'Recarga la página.',
+        'invalid' => 'Código incorrecto o caducado.',
+        'auth' => 'Verifica primero tu acceso.',
+        'failure' => 'Revisa la instalación, los datos de origen y la conexión a la base de datos.',
+        'license' => 'Abre tu sitio para actualizar la licencia y vuelve aquí.',
+        'request' => 'Error de solicitud. Revisa los límites de PHP y recarga la página.',
+        'other' => 'Otro',
+        'headless' => 'Token de Headless',
+        'storeId' => 'ID de tienda',
+        'sourceError' => 'Revisa la dirección de origen, la clave API y los permisos de acceso.',
+        'permission' => 'Revisa los permisos de archivos y carpetas.',
+        'price' => 'Usa números enteros para los precios en créditos.',
+        'conflict' => 'Comprueba si hay registros en conflicto.',
+        'confirm' => 'Revisa los datos y confirma la copia de seguridad.',
+        'mapping' => 'Revisa la asignación de registros.',
+        'image' => 'La imagen falta o no es válida.',
+        'access' => 'Revisa el acceso a este contenido.',
+        'skipped' => 'Faltan datos de origen o están incompletos.',
+        'delivery' => 'Revisa la entrega y los roles.',
+        'reset' => 'Hay que restablecer la contraseña.',
+        'balance' => 'Revisa el saldo y la conversión a créditos.',
+        'owner' => 'Comprueba el usuario del editor.',
+        'changed' => 'El origen ha cambiado. Genera otra vista previa.',
+        'restart' => 'Reinicia la transferencia.',
+        'limits' => 'Se alcanzó el límite de transferencia. Revisa el tamaño del archivo.',
+        'language' => 'Se usa el idioma predeterminado.',
+    ],
+    'fr' => [
+        'verify' => 'Vérifiez votre accès',
+        'instruction' => 'Dans le gestionnaire de fichiers, ouvrez le dossier privé à côté du répertoire web. Copiez le code à usage unique depuis',
+        'code' => 'Code d’accès',
+        'choose' => 'Choisissez la source',
+        'platform' => 'Plateforme',
+        'address' => 'Adresse de l’ancien site',
+        'file' => 'Fichier exporté',
+        'example' => 'Télécharger un exemple',
+        'optional' => 'facultatif',
+        'fromFile' => 'Importer un fichier',
+        'destination' => 'Paramètres du site cible',
+        'game' => 'Jeu',
+        'editor' => 'Identifiant du rédacteur',
+        'first' => 'Premier compte créé',
+        'review' => 'Vérifiez le transfert',
+        'pricing' => 'Indiquez les prix en crédits du site. Après l’importation, configurez les commandes de livraison et les rôles dans le tableau de bord.',
+        'manual' => 'J’ai vérifié les prix et je configurerai la livraison et les rôles.',
+        'backup' => 'J’ai sauvegardé la base de données et les images. Importer les données et supprimer l’outil si l’opération réussit.',
+        'verified' => 'Transfert vérifié',
+        'close' => 'Fermer',
+        'back' => 'Retour',
+        'next' => 'Suivant',
+        'preview' => 'Aperçu',
+        'check' => 'Vérifier le transfert',
+        'visit' => 'Voir le site',
+        'crafter' => 'Jeton Crafter Apps (facultatif)',
+        'api' => 'Clé API',
+        'scope' => 'Sans jeton, seuls les contenus publics sont importés. Les comptes et commandes nécessitent une autorisation.',
+        'json' => 'Vérifiez le fichier JSON et l’adresse source.',
+        'domain' => 'Saisissez uniquement l’ancien domaine.',
+        'size' => 'Choisissez un fichier JSON de 12 Mio maximum.',
+        'reading' => 'Lecture de la source…',
+        'members' => 'Membres',
+        'categories' => 'Catégories',
+        'products' => 'Produits',
+        'orders' => 'Commandes',
+        'images' => 'Images',
+        'reviewWarnings' => 'Voir les avertissements',
+        'importing' => 'Importation…',
+        'checking' => 'Vérification…',
+        'records' => 'Éléments vérifiés',
+        'warnings' => 'Avertissements',
+        'removed' => 'Le dossier migrate a été supprimé. Vérifiez votre site avant de rouvrir la boutique.',
+        'kept' => 'L’outil a été supprimé. Le dossier migrate et les autres fichiers ont été conservés.',
+        'locked' => 'Importation terminée. L’outil est verrouillé. Supprimez migrate/setup.php dans le gestionnaire de fichiers.',
+        'import' => 'Importer',
+        'install' => 'Installez Zonely et placez le dossier migrate à côté de index.php.',
+        'https' => 'Ouvrez cette page en HTTPS.',
+        'completed' => 'Transfert terminé. Supprimez migrate/setup.php.',
+        'reload' => 'Rechargez la page.',
+        'invalid' => 'Code incorrect ou expiré.',
+        'auth' => 'Vérifiez d’abord votre accès.',
+        'failure' => 'Vérifiez l’installation, les données sources et la connexion à la base de données.',
+        'license' => 'Ouvrez votre site pour actualiser la licence, puis revenez ici.',
+        'request' => 'Échec de la requête. Vérifiez les limites PHP et rechargez la page.',
+        'other' => 'Autre',
+        'headless' => 'Jeton Headless',
+        'storeId' => 'ID de boutique',
+        'sourceError' => 'Vérifiez l’adresse source, la clé API et les autorisations.',
+        'permission' => 'Vérifiez les droits des fichiers et dossiers.',
+        'price' => 'Exprimez les prix en crédits entiers.',
+        'conflict' => 'Vérifiez les conflits entre les enregistrements.',
+        'confirm' => 'Vérifiez les données et confirmez la sauvegarde.',
+        'mapping' => 'Vérifiez la correspondance des enregistrements.',
+        'image' => 'Image absente ou incorrecte.',
+        'access' => 'Vérifiez les droits d’accès à ce contenu.',
+        'skipped' => 'Certaines données sources sont indisponibles ou incomplètes.',
+        'delivery' => 'Vérifiez les paramètres de livraison et les rôles.',
+        'reset' => 'Le mot de passe doit être réinitialisé.',
+        'balance' => 'Vérifiez le solde et la conversion en crédits.',
+        'owner' => 'Vérifiez l’identifiant du rédacteur.',
+        'changed' => 'La source a changé. Générez un nouvel aperçu.',
+        'restart' => 'Relancez le transfert.',
+        'limits' => 'Limite de transfert atteinte. Vérifiez la taille du fichier.',
+        'language' => 'La langue par défaut est utilisée.',
+    ],
+    'hi' => [
+        'verify' => 'पहुँच की पुष्टि करें',
+        'instruction' => 'फ़ाइल मैनेजर में साइट की मूल डायरेक्टरी के पास मौजूद निजी फ़ोल्डर खोलें। इस फ़ाइल से एक बार इस्तेमाल होने वाला कोड कॉपी करें',
+        'code' => 'एक्सेस कोड',
+        'choose' => 'स्रोत चुनें',
+        'platform' => 'प्लैटफ़ॉर्म',
+        'address' => 'पुरानी साइट का पता',
+        'file' => 'निर्यात की गई फ़ाइल',
+        'example' => 'नमूना डाउनलोड करें',
+        'optional' => 'वैकल्पिक',
+        'fromFile' => 'फ़ाइल से आयात करें',
+        'destination' => 'नई साइट की सेटिंग',
+        'game' => 'गेम',
+        'editor' => 'संपादक का उपयोगकर्ता नाम',
+        'first' => 'पहला खाता',
+        'review' => 'डेटा की समीक्षा करें',
+        'pricing' => 'साइट के क्रेडिट में कीमतें दर्ज करें। आयात के बाद डैशबोर्ड में डिलीवरी कमांड और भूमिकाएँ तय करें।',
+        'manual' => 'मैंने कीमतें जाँच ली हैं। डिलीवरी और भूमिकाएँ बाद में तय करूँगा।',
+        'backup' => 'मैंने डेटाबेस और चित्रों का बैकअप ले लिया है। डेटा आयात करें और सफल सत्यापन के बाद टूल हटा दें।',
+        'verified' => 'डेटा का सत्यापन पूरा हुआ',
+        'close' => 'बंद करें',
+        'back' => 'पीछे',
+        'next' => 'आगे',
+        'preview' => 'पूर्वावलोकन',
+        'check' => 'डेटा जाँचें',
+        'visit' => 'साइट खोलें',
+        'crafter' => 'Crafter Apps टोकन (वैकल्पिक)',
+        'api' => 'API कुंजी',
+        'scope' => 'टोकन के बिना सिर्फ़ सार्वजनिक सामग्री आयात होगी। खातों और ऑर्डर के लिए अनुमति चाहिए।',
+        'json' => 'JSON फ़ाइल और स्रोत का पता जाँचें।',
+        'domain' => 'सिर्फ़ पुराना डोमेन दर्ज करें।',
+        'size' => 'अधिकतम 12 MiB की JSON फ़ाइल चुनें।',
+        'reading' => 'स्रोत पढ़ा जा रहा है…',
+        'members' => 'सदस्य',
+        'categories' => 'श्रेणियाँ',
+        'products' => 'उत्पाद',
+        'orders' => 'ऑर्डर',
+        'images' => 'चित्र',
+        'reviewWarnings' => 'चेतावनियाँ देखें',
+        'importing' => 'आयात जारी है…',
+        'checking' => 'जाँच जारी है…',
+        'records' => 'सत्यापित रिकॉर्ड',
+        'warnings' => 'चेतावनियाँ',
+        'removed' => 'migrate फ़ोल्डर हटा दिया गया है। स्टोर दोबारा खोलने से पहले साइट जाँचें।',
+        'kept' => 'टूल हटा दिया गया है। migrate फ़ोल्डर और बाकी फ़ाइलें सुरक्षित हैं।',
+        'locked' => 'आयात पूरा हुआ और टूल लॉक है। फ़ाइल मैनेजर से migrate/setup.php हटाएँ।',
+        'import' => 'आयात करें',
+        'install' => 'Zonely इंस्टॉल करें और migrate फ़ोल्डर को index.php के साथ रखें।',
+        'https' => 'यह पेज HTTPS से खोलें।',
+        'completed' => 'स्थानांतरण पूरा हुआ। migrate/setup.php हटाएँ।',
+        'reload' => 'पेज फिर से लोड करें।',
+        'invalid' => 'कोड ग़लत है या उसकी अवधि समाप्त हो गई है।',
+        'auth' => 'पहले अपनी पहुँच की पुष्टि करें।',
+        'failure' => 'इंस्टॉलेशन, स्रोत डेटा और डेटाबेस कनेक्शन जाँचें।',
+        'license' => 'लाइसेंस अपडेट करने के लिए अपनी साइट खोलें और यहाँ लौटें।',
+        'request' => 'अनुरोध विफल रहा। PHP की सीमाएँ जाँचें और पेज फिर लोड करें।',
+        'other' => 'अन्य',
+        'headless' => 'Headless टोकन',
+        'storeId' => 'स्टोर आईडी',
+        'sourceError' => 'स्रोत का पता, API कुंजी और अनुमतियाँ जाँचें।',
+        'permission' => 'फ़ाइल और फ़ोल्डर की अनुमतियाँ जाँचें।',
+        'price' => 'उत्पादों की कीमतें पूर्ण क्रेडिट में दर्ज करें।',
+        'conflict' => 'रिकॉर्ड में टकराव की जाँच करें।',
+        'confirm' => 'डेटा जाँचें और बैकअप की पुष्टि करें।',
+        'mapping' => 'रिकॉर्ड का मिलान जाँचें।',
+        'image' => 'चित्र मौजूद नहीं है या अमान्य है।',
+        'access' => 'इस सामग्री की पहुँच जाँचें।',
+        'skipped' => 'कुछ स्रोत डेटा मौजूद नहीं है या अधूरा है।',
+        'delivery' => 'डिलीवरी और भूमिकाओं की सेटिंग जाँचें।',
+        'reset' => 'पासवर्ड रीसेट करना होगा।',
+        'balance' => 'बैलेंस और क्रेडिट में रूपांतरण जाँचें।',
+        'owner' => 'संपादक का उपयोगकर्ता नाम जाँचें।',
+        'changed' => 'स्रोत बदल गया है। नया पूर्वावलोकन देखें।',
+        'restart' => 'फिर से स्थानांतरण शुरू करें।',
+        'limits' => 'स्थानांतरण सीमा पूरी हो गई है। फ़ाइल का आकार जाँचें।',
+        'language' => 'डिफ़ॉल्ट भाषा इस्तेमाल हो रही है।',
+    ],
+    'hu' => [
+        'verify' => 'Hozzáférés igazolása',
+        'instruction' => 'A fájlkezelőben nyisd meg a webhely gyökérmappája melletti privát mappát. Másold ki az egyszeri kódot ebből a fájlból',
+        'code' => 'Hozzáférési kód',
+        'choose' => 'Válassz forrást',
+        'platform' => 'Platform',
+        'address' => 'Régi webhely címe',
+        'file' => 'Exportfájl',
+        'example' => 'Minta letöltése',
+        'optional' => 'nem kötelező',
+        'fromFile' => 'Importálás fájlból',
+        'destination' => 'Célwebhely beállításai',
+        'game' => 'Játék',
+        'editor' => 'A szerkesztő felhasználóneve',
+        'first' => 'Első fiók',
+        'review' => 'Átvitel áttekintése',
+        'pricing' => 'Az árakat kreditben add meg. Az importálás után állítsd be a kézbesítési parancsokat és a szerepköröket a vezérlőpulton.',
+        'manual' => 'Ellenőriztem az árakat. Beállítom a kézbesítést és a szerepköröket.',
+        'backup' => 'Mentettem az adatbázist és a képeket. Az importálás sikeres ellenőrzése után törölhető az eszköz.',
+        'verified' => 'Átvitel ellenőrizve',
+        'close' => 'Bezárás',
+        'back' => 'Vissza',
+        'next' => 'Tovább',
+        'preview' => 'Előnézet',
+        'check' => 'Átvitel ellenőrzése',
+        'visit' => 'Webhely megnyitása',
+        'crafter' => 'Crafter Apps-token (nem kötelező)',
+        'api' => 'API-kulcs',
+        'scope' => 'Token nélkül csak nyilvános tartalom importálható. A fiókokhoz és a rendelésekhez engedély szükséges.',
+        'json' => 'Ellenőrizd a JSON-fájlt és a forrás címét.',
+        'domain' => 'Csak a régi domainnevet add meg.',
+        'size' => 'Legfeljebb 12 MiB méretű JSON-fájlt válassz.',
+        'reading' => 'Forrás beolvasása…',
+        'members' => 'Tagok',
+        'categories' => 'Kategóriák',
+        'products' => 'Termékek',
+        'orders' => 'Rendelések',
+        'images' => 'Képek',
+        'reviewWarnings' => 'Figyelmeztetések áttekintése',
+        'importing' => 'Importálás…',
+        'checking' => 'Ellenőrzés…',
+        'records' => 'Ellenőrzött rekordok',
+        'warnings' => 'Figyelmeztetések',
+        'removed' => 'A migrate mappa törölve. Az áruház újbóli megnyitása előtt ellenőrizd az oldalt.',
+        'kept' => 'Az eszközt eltávolítottuk. A migrate mappa és a többi fájl megmaradt.',
+        'locked' => 'Az importálás befejeződött. Az eszköz zárolva. Töröld a migrate/setup.php fájlt a fájlkezelőben.',
+        'import' => 'Importálás',
+        'install' => 'Telepítsd a Zonelyt, majd helyezd a migrate mappát az index.php mellé.',
+        'https' => 'Az oldalt HTTPS-en keresztül nyisd meg.',
+        'completed' => 'Átvitel kész. Töröld a migrate/setup.php fájlt.',
+        'reload' => 'Töltsd újra az oldalt.',
+        'invalid' => 'Hibás vagy lejárt kód.',
+        'auth' => 'Előbb igazold a hozzáférést.',
+        'failure' => 'Ellenőrizd a telepítést, a forrásadatokat és az adatbázis-kapcsolatot.',
+        'license' => 'Nyisd meg a webhelyet a licenc frissítéséhez, majd térj vissza ide.',
+        'request' => 'A kérés sikertelen. Ellenőrizd a PHP korlátait és töltsd újra az oldalt.',
+        'other' => 'Egyéb',
+        'headless' => 'Headless-token',
+        'storeId' => 'Áruházazonosító',
+        'sourceError' => 'Ellenőrizd a forrás címét, az API-kulcsot és a hozzáférést.',
+        'permission' => 'Ellenőrizd a fájlok és mappák jogosultságait.',
+        'price' => 'Az árakat egész kreditekben add meg.',
+        'conflict' => 'Ellenőrizd az ütköző rekordokat.',
+        'confirm' => 'Ellenőrizd az adatokat és igazold a mentést.',
+        'mapping' => 'Ellenőrizd a rekordok párosítását.',
+        'image' => 'A kép hiányzik vagy hibás.',
+        'access' => 'Ellenőrizd a tartalom elérhetőségét.',
+        'skipped' => 'Egyes forrásadatok hiányosak vagy nem érhetők el.',
+        'delivery' => 'Ellenőrizd a kézbesítést és a szerepköröket.',
+        'reset' => 'Új jelszót kell beállítani.',
+        'balance' => 'Ellenőrizd az egyenleget és a kreditre váltást.',
+        'owner' => 'Ellenőrizd a szerkesztő felhasználónevét.',
+        'changed' => 'A forrás megváltozott. Készíts új előnézetet.',
+        'restart' => 'Indítsd újra az átvitelt.',
+        'limits' => 'Elérted az átviteli korlátot. Ellenőrizd a fájl méretét.',
+        'language' => 'Az alapértelmezett nyelv van használatban.',
+    ],
+    'it' => [
+        'verify' => 'Verifica l’accesso',
+        'instruction' => 'Nel gestore dei file, apri la cartella privata accanto alla directory del sito. Copia il codice monouso da',
+        'code' => 'Codice di accesso',
+        'choose' => 'Scegli l’origine',
+        'platform' => 'Piattaforma',
+        'address' => 'Indirizzo del vecchio sito',
+        'file' => 'File esportato',
+        'example' => 'Scarica un esempio',
+        'optional' => 'facoltativo',
+        'fromFile' => 'Importa da file',
+        'destination' => 'Impostazioni del sito di destinazione',
+        'game' => 'Gioco',
+        'editor' => 'Nome utente dell’editor',
+        'first' => 'Primo account creato',
+        'review' => 'Controlla il trasferimento',
+        'pricing' => 'Imposta i prezzi in crediti del sito. Dopo l’importazione, configura i comandi di consegna e i ruoli nel pannello.',
+        'manual' => 'Ho controllato i prezzi e configurerò la consegna e i ruoli.',
+        'backup' => 'Ho salvato una copia del database e delle immagini. Importa i dati e rimuovi lo strumento se l’operazione riesce.',
+        'verified' => 'Trasferimento verificato',
+        'close' => 'Chiudi',
+        'back' => 'Indietro',
+        'next' => 'Avanti',
+        'preview' => 'Anteprima',
+        'check' => 'Verifica trasferimento',
+        'visit' => 'Vai al sito',
+        'crafter' => 'Token Crafter Apps (facoltativo)',
+        'api' => 'Chiave API',
+        'scope' => 'Senza token vengono importati solo contenuti pubblici. Account e ordini richiedono l’autorizzazione.',
+        'json' => 'Controlla il file JSON e l’indirizzo di origine.',
+        'domain' => 'Inserisci solo il vecchio dominio.',
+        'size' => 'Scegli un file JSON fino a 12 MiB.',
+        'reading' => 'Lettura dell’origine…',
+        'members' => 'Membri',
+        'categories' => 'Categorie',
+        'products' => 'Prodotti',
+        'orders' => 'Ordini',
+        'images' => 'Immagini',
+        'reviewWarnings' => 'Controlla gli avvisi',
+        'importing' => 'Importazione…',
+        'checking' => 'Verifica…',
+        'records' => 'Record verificati',
+        'warnings' => 'Avvisi',
+        'removed' => 'La cartella migrate è stata eliminata. Controlla il sito prima di riaprire il negozio.',
+        'kept' => 'Lo strumento è stato rimosso. La cartella migrate e gli altri file sono stati conservati.',
+        'locked' => 'Importazione completata. Lo strumento è bloccato. Elimina migrate/setup.php dal gestore dei file.',
+        'import' => 'Importa',
+        'install' => 'Installa Zonely e posiziona la cartella migrate accanto a index.php.',
+        'https' => 'Apri la pagina tramite HTTPS.',
+        'completed' => 'Trasferimento completato. Elimina migrate/setup.php.',
+        'reload' => 'Ricarica la pagina.',
+        'invalid' => 'Codice errato o scaduto.',
+        'auth' => 'Verifica prima l’accesso.',
+        'failure' => 'Controlla l’installazione, i dati di origine e la connessione al database.',
+        'license' => 'Apri il sito per aggiornare la licenza e poi torna qui.',
+        'request' => 'Richiesta non riuscita. Controlla i limiti di PHP e ricarica.',
+        'other' => 'Altro',
+        'headless' => 'Token Headless',
+        'storeId' => 'ID negozio',
+        'sourceError' => 'Controlla l’indirizzo di origine, la chiave API e i permessi di accesso.',
+        'permission' => 'Controlla i permessi dei file e delle cartelle.',
+        'price' => 'Indica i prezzi in crediti interi.',
+        'conflict' => 'Controlla i record in conflitto.',
+        'confirm' => 'Verifica i dati e conferma il backup.',
+        'mapping' => 'Controlla la corrispondenza dei record.',
+        'image' => 'Immagine mancante o non valida.',
+        'access' => 'Controlla l’accesso a questo contenuto.',
+        'skipped' => 'Alcuni dati di origine sono incompleti o non disponibili.',
+        'delivery' => 'Verifica le impostazioni di consegna e i ruoli.',
+        'reset' => 'È necessario reimpostare la password.',
+        'balance' => 'Verifica il saldo e la conversione in crediti.',
+        'owner' => 'Verifica il nome utente dell’editor.',
+        'changed' => 'L’origine è cambiata. Genera una nuova anteprima.',
+        'restart' => 'Riavvia il trasferimento.',
+        'limits' => 'Limite di trasferimento raggiunto. Controlla la dimensione del file.',
+        'language' => 'È in uso la lingua predefinita.',
+    ],
+    'ja' => [
+        'verify' => 'アクセスを確認',
+        'instruction' => 'ファイルマネージャーでサイトのルートディレクトリと同じ階層にある非公開フォルダーを開き、次のファイルからワンタイムコードをコピーしてください。',
+        'code' => 'アクセスコード',
+        'choose' => '移行元を選択',
+        'platform' => 'プラットフォーム',
+        'address' => '移行元のサイトアドレス',
+        'file' => 'エクスポートファイル',
+        'example' => 'サンプルをダウンロード',
+        'optional' => '任意',
+        'fromFile' => 'ファイルからインポート',
+        'destination' => '移行先の設定',
+        'game' => 'ゲーム',
+        'editor' => '編集者のユーザー名',
+        'first' => '最初に作成したアカウント',
+        'review' => '移行内容の確認',
+        'pricing' => '価格はサイトのクレジット単位で入力してください。インポート後に管理画面で配布コマンドとロールを設定してください。',
+        'manual' => '価格を確認しました。配布とロールは後で設定します。',
+        'backup' => 'データベースと画像をバックアップしました。データを取り込み、検証に成功したらツールを削除します。',
+        'verified' => '移行の検証が完了しました',
+        'close' => '閉じる',
+        'back' => '戻る',
+        'next' => '次へ',
+        'preview' => 'プレビュー',
+        'check' => '移行内容を確認',
+        'visit' => 'サイトを開く',
+        'crafter' => 'Crafter Apps トークン（任意）',
+        'api' => 'API キー',
+        'scope' => 'トークンがない場合は公開コンテンツのみを取り込みます。アカウントと注文の移行には権限が必要です。',
+        'json' => 'JSON ファイルと移行元のアドレスを確認してください。',
+        'domain' => '移行元のドメインのみを入力してください。',
+        'size' => '12 MiB 以下の JSON ファイルを選択してください。',
+        'reading' => '移行元を読み込み中…',
+        'members' => 'メンバー',
+        'categories' => 'カテゴリー',
+        'products' => '商品',
+        'orders' => '注文',
+        'images' => '画像',
+        'reviewWarnings' => '警告を確認',
+        'importing' => 'インポート中…',
+        'checking' => '確認中…',
+        'records' => '検証済みのレコード',
+        'warnings' => '警告',
+        'removed' => 'migrate フォルダーを削除しました。ストアを再開する前にサイトを確認してください。',
+        'kept' => 'ツールを削除しました。migrate フォルダーとほかのファイルは残っています。',
+        'locked' => 'インポートが完了し、ツールがロックされました。ファイルマネージャーで migrate/setup.php を削除してください。',
+        'import' => 'インポート',
+        'install' => 'Zonely をインストールし、migrate フォルダーを index.php と同じ階層に配置してください。',
+        'https' => 'HTTPS で開いてください。',
+        'completed' => '移行は完了しました。migrate/setup.php を削除してください。',
+        'reload' => 'ページを再読み込みしてください。',
+        'invalid' => 'コードが正しくないか、有効期限が切れています。',
+        'auth' => '先にアクセス権を確認してください。',
+        'failure' => 'インストール設定、移行元データ、データベース接続を確認してください。',
+        'license' => 'サイトを開いてライセンスを更新し、ここに戻ってください。',
+        'request' => 'リクエストが失敗しました。PHP の制限を確認し、ページを再読み込みしてください。',
+        'other' => 'その他',
+        'headless' => 'Headless トークン',
+        'storeId' => 'ストア ID',
+        'sourceError' => '移行元のアドレス、API キー、アクセス権を確認してください。',
+        'permission' => 'ファイルとフォルダーの権限を確認してください。',
+        'price' => '商品の価格は整数のクレジットで入力してください。',
+        'conflict' => 'レコードの競合を確認してください。',
+        'confirm' => 'データを確認し、バックアップ済みであることを確認してください。',
+        'mapping' => 'レコードの対応関係を確認してください。',
+        'image' => '画像がないか無効です。',
+        'access' => 'このコンテンツのアクセス権を確認してください。',
+        'skipped' => '一部の移行元データが取得できないか不完全です。',
+        'delivery' => '配布とロールの設定を確認してください。',
+        'reset' => 'パスワードのリセットが必要です。',
+        'balance' => '残高とクレジット換算を確認してください。',
+        'owner' => '編集者のユーザー名を確認してください。',
+        'changed' => '移行元が変更されました。もう一度プレビューしてください。',
+        'restart' => '移行をやり直してください。',
+        'limits' => '転送上限に達しました。ファイルサイズを確認してください。',
+        'language' => '既定の言語を使用しています。',
+    ],
+    'nb' => [
+        'verify' => 'Bekreft tilgang',
+        'instruction' => 'Åpne den private mappen ved siden av nettstedets rotmappe i filbehandleren. Kopier engangskoden fra',
+        'code' => 'Tilgangskode',
+        'choose' => 'Velg kilde',
+        'platform' => 'Plattform',
+        'address' => 'Gammel nettadresse',
+        'file' => 'Eksportfil',
+        'example' => 'Last ned eksempel',
+        'optional' => 'valgfritt',
+        'fromFile' => 'Importer fra fil',
+        'destination' => 'Innstillinger for målnettstedet',
+        'game' => 'Spill',
+        'editor' => 'Redaktørens brukernavn',
+        'first' => 'Første konto',
+        'review' => 'Se gjennom overføringen',
+        'pricing' => 'Oppgi priser i nettstedets kreditter. Sett opp leveringskommandoer og roller i kontrollpanelet etter importen.',
+        'manual' => 'Jeg har sjekket prisene og vil sette opp levering og roller.',
+        'backup' => 'Jeg har sikkerhetskopiert databasen og bildene. Importer dataene og fjern verktøyet etter vellykket kontroll.',
+        'verified' => 'Overføringen er bekreftet',
+        'close' => 'Lukk',
+        'back' => 'Tilbake',
+        'next' => 'Neste',
+        'preview' => 'Forhåndsvis',
+        'check' => 'Sjekk overføring',
+        'visit' => 'Gå til nettstedet',
+        'crafter' => 'Crafter Apps-token (valgfritt)',
+        'api' => 'API-nøkkel',
+        'scope' => 'Uten token importeres bare offentlig innhold. Kontoer og bestillinger krever tilgang.',
+        'json' => 'Sjekk JSON-filen og kildeadressen.',
+        'domain' => 'Oppgi bare det gamle domenet.',
+        'size' => 'Velg en JSON-fil på opptil 12 MiB.',
+        'reading' => 'Leser kilden…',
+        'members' => 'Medlemmer',
+        'categories' => 'Kategorier',
+        'products' => 'Produkter',
+        'orders' => 'Bestillinger',
+        'images' => 'Bilder',
+        'reviewWarnings' => 'Se varsler',
+        'importing' => 'Importerer…',
+        'checking' => 'Kontrollerer…',
+        'records' => 'Bekreftede oppføringer',
+        'warnings' => 'Varsler',
+        'removed' => 'Mappen migrate er slettet. Sjekk nettstedet før du åpner butikken igjen.',
+        'kept' => 'Verktøyet er fjernet. Mappen migrate og de øvrige filene er beholdt.',
+        'locked' => 'Importen er fullført. Verktøyet er låst. Slett migrate/setup.php i filbehandleren.',
+        'import' => 'Importer',
+        'install' => 'Installer Zonely og legg mappen migrate ved siden av index.php.',
+        'https' => 'Åpne siden via HTTPS.',
+        'completed' => 'Overføringen er fullført. Slett migrate/setup.php.',
+        'reload' => 'Last inn siden på nytt.',
+        'invalid' => 'Koden er feil eller utløpt.',
+        'auth' => 'Bekreft tilgangen først.',
+        'failure' => 'Sjekk installasjonen, kildedata og databasetilkoblingen.',
+        'license' => 'Åpne nettstedet for å oppdatere lisensen og gå deretter tilbake hit.',
+        'request' => 'Forespørselen mislyktes. Sjekk PHP-grensene og last inn på nytt.',
+        'other' => 'Annet',
+        'headless' => 'Headless-token',
+        'storeId' => 'Butikk-ID',
+        'sourceError' => 'Sjekk kildeadressen, API-nøkkelen og tilgangsrettighetene.',
+        'permission' => 'Sjekk rettighetene for filer og mapper.',
+        'price' => 'Oppgi priser i hele kreditter.',
+        'conflict' => 'Sjekk om oppføringene er i konflikt.',
+        'confirm' => 'Sjekk dataene og bekreft sikkerhetskopien.',
+        'mapping' => 'Sjekk koblingene mellom oppføringene.',
+        'image' => 'Bildet mangler eller er ugyldig.',
+        'access' => 'Sjekk tilgangen til innholdet.',
+        'skipped' => 'Enkelte kildedata mangler eller er ufullstendige.',
+        'delivery' => 'Sjekk levering og roller.',
+        'reset' => 'Passordet må tilbakestilles.',
+        'balance' => 'Sjekk saldo og omregning til kreditter.',
+        'owner' => 'Sjekk redaktørens brukernavn.',
+        'changed' => 'Kilden er endret. Forhåndsvis på nytt.',
+        'restart' => 'Start overføringen på nytt.',
+        'limits' => 'Overføringsgrensen er nådd. Sjekk filstørrelsen.',
+        'language' => 'Standardspråket brukes.',
+    ],
+    'nl' => [
+        'verify' => 'Toegang controleren',
+        'instruction' => 'Open in bestandsbeheer de privémap naast de webmap. Kopieer de eenmalige code uit',
+        'code' => 'Toegangscode',
+        'choose' => 'Kies je bron',
+        'platform' => 'Platform',
+        'address' => 'Adres van de oude site',
+        'file' => 'Exportbestand',
+        'example' => 'Voorbeeld downloaden',
+        'optional' => 'optioneel',
+        'fromFile' => 'Uit bestand importeren',
+        'destination' => 'Instellingen van de doelsite',
+        'game' => 'Spel',
+        'editor' => 'Gebruikersnaam van de redacteur',
+        'first' => 'Eerste account',
+        'review' => 'Overdracht controleren',
+        'pricing' => 'Geef prijzen op in sitecredits. Stel na het importeren de leveringsopdrachten en rollen in via het dashboard.',
+        'manual' => 'Ik heb de prijzen gecontroleerd en stel de levering en rollen zelf in.',
+        'backup' => 'Ik heb een back-up van de database en afbeeldingen gemaakt. Importeer de gegevens en verwijder het hulpmiddel na succes.',
+        'verified' => 'Overdracht gecontroleerd',
+        'close' => 'Sluiten',
+        'back' => 'Terug',
+        'next' => 'Volgende',
+        'preview' => 'Voorbeeld',
+        'check' => 'Overdracht controleren',
+        'visit' => 'Naar de site',
+        'crafter' => 'Crafter Apps-token (optioneel)',
+        'api' => 'API-sleutel',
+        'scope' => 'Zonder token wordt alleen openbare inhoud geïmporteerd. Voor accounts en bestellingen is toestemming nodig.',
+        'json' => 'Controleer het JSON-bestand en het bronadres.',
+        'domain' => 'Voer alleen het oude domein in.',
+        'size' => 'Kies een JSON-bestand van maximaal 12 MiB.',
+        'reading' => 'Bron lezen…',
+        'members' => 'Leden',
+        'categories' => 'Categorieën',
+        'products' => 'Producten',
+        'orders' => 'Bestellingen',
+        'images' => 'Afbeeldingen',
+        'reviewWarnings' => 'Waarschuwingen bekijken',
+        'importing' => 'Importeren…',
+        'checking' => 'Controleren…',
+        'records' => 'Gecontroleerde records',
+        'warnings' => 'Waarschuwingen',
+        'removed' => 'De map migrate is verwijderd. Controleer je site voor je de winkel heropent.',
+        'kept' => 'Het hulpmiddel is verwijderd. De map migrate en de overige bestanden zijn behouden.',
+        'locked' => 'Import voltooid. Het hulpmiddel is vergrendeld. Verwijder migrate/setup.php via bestandsbeheer.',
+        'import' => 'Importeren',
+        'install' => 'Installeer Zonely en plaats de map migrate naast index.php.',
+        'https' => 'Open deze pagina via HTTPS.',
+        'completed' => 'Overdracht klaar. Verwijder migrate/setup.php.',
+        'reload' => 'Laad de pagina opnieuw.',
+        'invalid' => 'Code onjuist of verlopen.',
+        'auth' => 'Bevestig eerst je toegang.',
+        'failure' => 'Controleer de installatie, de brongegevens en de databaseverbinding.',
+        'license' => 'Open je site om de licentie te vernieuwen en kom dan terug.',
+        'request' => 'Aanvraag mislukt. Controleer de PHP-limieten en laad opnieuw.',
+        'other' => 'Anders',
+        'headless' => 'Headless-token',
+        'storeId' => 'Winkel-ID',
+        'sourceError' => 'Controleer het bronadres, de API-sleutel en toegangsrechten.',
+        'permission' => 'Controleer de rechten van bestanden en mappen.',
+        'price' => 'Gebruik hele credits voor productprijzen.',
+        'conflict' => 'Controleer op conflicterende records.',
+        'confirm' => 'Controleer de gegevens en bevestig de back-up.',
+        'mapping' => 'Controleer de koppeling van de records.',
+        'image' => 'Afbeelding ontbreekt of is ongeldig.',
+        'access' => 'Controleer de toegang tot deze inhoud.',
+        'skipped' => 'Sommige brongegevens ontbreken of zijn onvolledig.',
+        'delivery' => 'Controleer de levering en rollen.',
+        'reset' => 'Het wachtwoord moet opnieuw worden ingesteld.',
+        'balance' => 'Controleer het saldo en de omrekening naar credits.',
+        'owner' => 'Controleer de gebruikersnaam van de redacteur.',
+        'changed' => 'De bron is gewijzigd. Maak een nieuw voorbeeld.',
+        'restart' => 'Start de overdracht opnieuw.',
+        'limits' => 'Overdrachtslimiet bereikt. Controleer de bestandsgrootte.',
+        'language' => 'De standaardtaal wordt gebruikt.',
+    ],
+    'pl' => [
+        'verify' => 'Potwierdź dostęp',
+        'instruction' => 'W menedżerze plików otwórz folder prywatny obok katalogu witryny. Skopiuj kod jednorazowy z pliku',
+        'code' => 'Kod dostępu',
+        'choose' => 'Wybierz źródło',
+        'platform' => 'Platforma',
+        'address' => 'Adres poprzedniej witryny',
+        'file' => 'Plik eksportu',
+        'example' => 'Pobierz przykład',
+        'optional' => 'opcjonalnie',
+        'fromFile' => 'Importuj z pliku',
+        'destination' => 'Ustawienia witryny docelowej',
+        'game' => 'Gra',
+        'editor' => 'Nazwa użytkownika redaktora',
+        'first' => 'Pierwsze konto',
+        'review' => 'Sprawdź przenoszone dane',
+        'pricing' => 'Podaj ceny w kredytach witryny. Po imporcie ustaw polecenia dostawy i role w panelu.',
+        'manual' => 'Potwierdzam ceny. Skonfiguruję dostawę i role.',
+        'backup' => 'Mam kopię bazy danych i obrazów. Zaimportuj dane i usuń narzędzie po udanej weryfikacji.',
+        'verified' => 'Transfer zweryfikowany',
+        'close' => 'Zamknij',
+        'back' => 'Wstecz',
+        'next' => 'Dalej',
+        'preview' => 'Podgląd',
+        'check' => 'Sprawdź transfer',
+        'visit' => 'Otwórz witrynę',
+        'crafter' => 'Token Crafter Apps (opcjonalnie)',
+        'api' => 'Klucz API',
+        'scope' => 'Bez tokenu importowane są tylko treści publiczne. Konta i zamówienia wymagają uprawnień.',
+        'json' => 'Sprawdź plik JSON i adres źródła.',
+        'domain' => 'Podaj tylko poprzednią domenę.',
+        'size' => 'Wybierz plik JSON do 12 MiB.',
+        'reading' => 'Odczytywanie źródła…',
+        'members' => 'Członkowie',
+        'categories' => 'Kategorie',
+        'products' => 'Produkty',
+        'orders' => 'Zamówienia',
+        'images' => 'Obrazy',
+        'reviewWarnings' => 'Sprawdź ostrzeżenia',
+        'importing' => 'Importowanie…',
+        'checking' => 'Sprawdzanie…',
+        'records' => 'Zweryfikowane wpisy',
+        'warnings' => 'Ostrzeżenia',
+        'removed' => 'Usunięto folder migrate. Sprawdź witrynę przed otwarciem sklepu.',
+        'kept' => 'Usunięto narzędzie. Folder migrate i pozostałe pliki zachowano.',
+        'locked' => 'Import zakończony. Narzędzie jest zablokowane. Usuń migrate/setup.php w menedżerze plików.',
+        'import' => 'Importuj',
+        'install' => 'Zainstaluj Zonely i umieść folder migrate obok index.php.',
+        'https' => 'Otwórz stronę przez HTTPS.',
+        'completed' => 'Transfer zakończony. Usuń migrate/setup.php.',
+        'reload' => 'Odśwież stronę.',
+        'invalid' => 'Kod jest błędny lub wygasł.',
+        'auth' => 'Najpierw potwierdź dostęp.',
+        'failure' => 'Sprawdź instalację, dane źródłowe i połączenie z bazą danych.',
+        'license' => 'Otwórz witrynę, aby odświeżyć licencję, a następnie wróć tutaj.',
+        'request' => 'Żądanie nie powiodło się. Sprawdź limity PHP i odśwież stronę.',
+        'other' => 'Inne',
+        'headless' => 'Token Headless',
+        'storeId' => 'ID sklepu',
+        'sourceError' => 'Sprawdź adres źródła, klucz API i uprawnienia.',
+        'permission' => 'Sprawdź uprawnienia plików i folderów.',
+        'price' => 'Podaj ceny w pełnych kredytach.',
+        'conflict' => 'Sprawdź konflikty między wpisami.',
+        'confirm' => 'Sprawdź dane i potwierdź wykonanie kopii zapasowej.',
+        'mapping' => 'Sprawdź powiązania wpisów.',
+        'image' => 'Brak obrazu lub nieprawidłowy format.',
+        'access' => 'Sprawdź dostęp do treści.',
+        'skipped' => 'Niektóre dane źródłowe są niedostępne lub niepełne.',
+        'delivery' => 'Sprawdź dostawę i role.',
+        'reset' => 'Wymagane jest zresetowanie hasła.',
+        'balance' => 'Sprawdź saldo i przeliczenie na kredyty.',
+        'owner' => 'Sprawdź nazwę użytkownika redaktora.',
+        'changed' => 'Źródło się zmieniło. Odśwież podgląd.',
+        'restart' => 'Uruchom transfer ponownie.',
+        'limits' => 'Osiągnięto limit transferu. Sprawdź rozmiar pliku.',
+        'language' => 'Używany jest język domyślny.',
+    ],
+    'pt-BR' => [
+        'verify' => 'Verifique seu acesso',
+        'instruction' => 'No gerenciador de arquivos, abra a pasta privada ao lado do diretório do site. Copie o código de uso único de',
+        'code' => 'Código de acesso',
+        'choose' => 'Escolha a origem',
+        'platform' => 'Plataforma',
+        'address' => 'Endereço do site antigo',
+        'file' => 'Arquivo exportado',
+        'example' => 'Baixar exemplo',
+        'optional' => 'opcional',
+        'fromFile' => 'Importar de um arquivo',
+        'destination' => 'Configurações do site de destino',
+        'game' => 'Jogo',
+        'editor' => 'Usuário do editor',
+        'first' => 'Primeira conta criada',
+        'review' => 'Revise a transferência',
+        'pricing' => 'Defina os preços em créditos do site. Após a importação, configure os comandos de entrega e as funções no painel.',
+        'manual' => 'Revisei os preços e configurarei a entrega e as funções.',
+        'backup' => 'Fiz backup do banco de dados e das imagens. Importar e excluir a ferramenta se a operação for bem-sucedida.',
+        'verified' => 'Transferência verificada',
+        'close' => 'Fechar',
+        'back' => 'Voltar',
+        'next' => 'Avançar',
+        'preview' => 'Prévia',
+        'check' => 'Verificar transferência',
+        'visit' => 'Ir para o site',
+        'crafter' => 'Token do Crafter Apps (opcional)',
+        'api' => 'Chave da API',
+        'scope' => 'Sem token, só o conteúdo público será importado. Contas e pedidos exigem autorização.',
+        'json' => 'Verifique o arquivo JSON e o endereço de origem.',
+        'domain' => 'Digite apenas o domínio antigo.',
+        'size' => 'Selecione um arquivo JSON de até 12 MiB.',
+        'reading' => 'Lendo a origem…',
+        'members' => 'Membros',
+        'categories' => 'Categorias',
+        'products' => 'Produtos',
+        'orders' => 'Pedidos',
+        'images' => 'Imagens',
+        'reviewWarnings' => 'Revisar avisos',
+        'importing' => 'Importando…',
+        'checking' => 'Verificando…',
+        'records' => 'Registros verificados',
+        'warnings' => 'Avisos',
+        'removed' => 'A pasta migrate foi excluída. Confira o site antes de reabrir a loja.',
+        'kept' => 'A ferramenta foi removida. A pasta migrate e os demais arquivos foram mantidos.',
+        'locked' => 'Importação concluída. A ferramenta está bloqueada. Exclua migrate/setup.php no gerenciador de arquivos.',
+        'import' => 'Importar',
+        'install' => 'Instale o Zonely e coloque a pasta migrate ao lado de index.php.',
+        'https' => 'Abra a página via HTTPS.',
+        'completed' => 'Transferência concluída. Exclua migrate/setup.php.',
+        'reload' => 'Recarregue a página.',
+        'invalid' => 'Código incorreto ou expirado.',
+        'auth' => 'Verifique seu acesso primeiro.',
+        'failure' => 'Confira a instalação, os dados de origem e a conexão com o banco de dados.',
+        'license' => 'Abra o site para atualizar a licença e volte aqui.',
+        'request' => 'Falha na solicitação. Verifique os limites do PHP e recarregue a página.',
+        'other' => 'Outro',
+        'headless' => 'Token Headless',
+        'storeId' => 'ID da loja',
+        'sourceError' => 'Verifique o endereço de origem, a chave da API e as permissões de acesso.',
+        'permission' => 'Verifique as permissões dos arquivos e pastas.',
+        'price' => 'Use valores inteiros nos preços em créditos.',
+        'conflict' => 'Verifique se há conflitos entre os registros.',
+        'confirm' => 'Revise os dados e confirme o backup.',
+        'mapping' => 'Confira a associação dos registros.',
+        'image' => 'Imagem ausente ou inválida.',
+        'access' => 'Verifique o acesso ao conteúdo.',
+        'skipped' => 'Alguns dados da origem estão indisponíveis ou incompletos.',
+        'delivery' => 'Confira a entrega e as funções.',
+        'reset' => 'É preciso redefinir a senha.',
+        'balance' => 'Confira o saldo e a conversão em créditos.',
+        'owner' => 'Confira o usuário do editor.',
+        'changed' => 'A origem mudou. Gere uma nova prévia.',
+        'restart' => 'Reinicie a transferência.',
+        'limits' => 'Limite de transferência atingido. Confira o tamanho do arquivo.',
+        'language' => 'O idioma padrão está em uso.',
+    ],
+    'ro' => [
+        'verify' => 'Verifică accesul',
+        'instruction' => 'În managerul de fișiere, deschide dosarul privat de lângă directorul site-ului. Copiază codul de unică folosință din',
+        'code' => 'Cod de acces',
+        'choose' => 'Alege sursa',
+        'platform' => 'Platformă',
+        'address' => 'Adresa site-ului vechi',
+        'file' => 'Fișier exportat',
+        'example' => 'Descarcă un exemplu',
+        'optional' => 'opțional',
+        'fromFile' => 'Importă din fișier',
+        'destination' => 'Setările site-ului de destinație',
+        'game' => 'Joc',
+        'editor' => 'Numele de utilizator al editorului',
+        'first' => 'Primul cont creat',
+        'review' => 'Verifică transferul',
+        'pricing' => 'Introdu prețurile în creditele site-ului. După import, configurează comenzile de livrare și rolurile în panou.',
+        'manual' => 'Am verificat prețurile și voi configura livrarea și rolurile.',
+        'backup' => 'Am salvat baza de date și imaginile. Importă datele și șterge instrumentul după verificarea reușită.',
+        'verified' => 'Transfer verificat',
+        'close' => 'Închide',
+        'back' => 'Înapoi',
+        'next' => 'Înainte',
+        'preview' => 'Previzualizare',
+        'check' => 'Verifică transferul',
+        'visit' => 'Deschide site-ul',
+        'crafter' => 'Token Crafter Apps (opțional)',
+        'api' => 'Cheie API',
+        'scope' => 'Fără token se importă doar conținutul public. Conturile și comenzile necesită autorizare.',
+        'json' => 'Verifică fișierul JSON și adresa sursei.',
+        'domain' => 'Introdu doar domeniul vechi.',
+        'size' => 'Alege un fișier JSON de cel mult 12 MiB.',
+        'reading' => 'Se citește sursa…',
+        'members' => 'Membri',
+        'categories' => 'Categorii',
+        'products' => 'Produse',
+        'orders' => 'Comenzi',
+        'images' => 'Imagini',
+        'reviewWarnings' => 'Vezi avertismentele',
+        'importing' => 'Se importă…',
+        'checking' => 'Se verifică…',
+        'records' => 'Înregistrări verificate',
+        'warnings' => 'Avertismente',
+        'removed' => 'Dosarul migrate a fost șters. Verifică site-ul înainte de a redeschide magazinul.',
+        'kept' => 'Instrumentul a fost șters. Dosarul migrate și celelalte fișiere au fost păstrate.',
+        'locked' => 'Import finalizat. Instrumentul este blocat. Șterge migrate/setup.php din managerul de fișiere.',
+        'import' => 'Importă',
+        'install' => 'Instalează Zonely și pune dosarul migrate lângă index.php.',
+        'https' => 'Deschide pagina prin HTTPS.',
+        'completed' => 'Transfer finalizat. Șterge migrate/setup.php.',
+        'reload' => 'Reîncarcă pagina.',
+        'invalid' => 'Cod incorect sau expirat.',
+        'auth' => 'Verifică mai întâi accesul.',
+        'failure' => 'Verifică instalarea, datele sursă și conexiunea la baza de date.',
+        'license' => 'Deschide site-ul pentru a actualiza licența, apoi revino aici.',
+        'request' => 'Cererea a eșuat. Verifică limitele PHP și reîncarcă pagina.',
+        'other' => 'Altul',
+        'headless' => 'Token Headless',
+        'storeId' => 'ID magazin',
+        'sourceError' => 'Verifică adresa sursei, cheia API și permisiunile de acces.',
+        'permission' => 'Verifică permisiunile fișierelor și dosarelor.',
+        'price' => 'Introdu prețurile în credite întregi.',
+        'conflict' => 'Verifică eventualele conflicte între înregistrări.',
+        'confirm' => 'Verifică datele și confirmă copia de siguranță.',
+        'mapping' => 'Verifică asocierea înregistrărilor.',
+        'image' => 'Imagine lipsă sau nevalidă.',
+        'access' => 'Verifică accesul la acest conținut.',
+        'skipped' => 'Unele date sursă sunt indisponibile sau incomplete.',
+        'delivery' => 'Verifică livrarea și rolurile.',
+        'reset' => 'Parola trebuie resetată.',
+        'balance' => 'Verifică soldul și conversia în credite.',
+        'owner' => 'Verifică numele de utilizator al editorului.',
+        'changed' => 'Sursa s-a modificat. Generează o nouă previzualizare.',
+        'restart' => 'Reia transferul.',
+        'limits' => 'Ai atins limita de transfer. Verifică dimensiunea fișierului.',
+        'language' => 'Se folosește limba implicită.',
+    ],
+    'ru' => [
+        'verify' => 'Подтвердите доступ',
+        'instruction' => 'В файловом менеджере откройте закрытую папку рядом с корневым каталогом сайта. Скопируйте одноразовый код из файла',
+        'code' => 'Код доступа',
+        'choose' => 'Выберите источник',
+        'platform' => 'Платформа',
+        'address' => 'Адрес прежнего сайта',
+        'file' => 'Файл экспорта',
+        'example' => 'Скачать пример',
+        'optional' => 'необязательно',
+        'fromFile' => 'Импорт из файла',
+        'destination' => 'Настройки целевого сайта',
+        'game' => 'Игра',
+        'editor' => 'Имя пользователя редактора',
+        'first' => 'Первая учётная запись',
+        'review' => 'Проверьте данные',
+        'pricing' => 'Укажите цены в кредитах сайта. После импорта настройте команды выдачи и роли в панели управления.',
+        'manual' => 'Цены проверены. Я настрою выдачу и роли.',
+        'backup' => 'Резервная копия базы данных и изображений готова. Импортировать данные и удалить инструмент после успешной проверки.',
+        'verified' => 'Перенос подтверждён',
+        'close' => 'Закрыть',
+        'back' => 'Назад',
+        'next' => 'Далее',
+        'preview' => 'Просмотр',
+        'check' => 'Проверить перенос',
+        'visit' => 'На сайт',
+        'crafter' => 'Токен Crafter Apps (необязательно)',
+        'api' => 'Ключ API',
+        'scope' => 'Без токена импортируются только общедоступные данные. Для переноса аккаунтов и заказов нужны права доступа.',
+        'json' => 'Проверьте файл JSON и адрес источника.',
+        'domain' => 'Введите только прежний домен.',
+        'size' => 'Выберите файл JSON размером до 12 МиБ.',
+        'reading' => 'Чтение источника…',
+        'members' => 'Участники',
+        'categories' => 'Категории',
+        'products' => 'Товары',
+        'orders' => 'Заказы',
+        'images' => 'Изображения',
+        'reviewWarnings' => 'Просмотреть предупреждения',
+        'importing' => 'Импорт…',
+        'checking' => 'Проверка…',
+        'records' => 'Проверенные записи',
+        'warnings' => 'Предупреждения',
+        'removed' => 'Папка migrate удалена. Проверьте сайт перед открытием магазина.',
+        'kept' => 'Инструмент удалён. Папка migrate и остальные файлы сохранены.',
+        'locked' => 'Импорт завершён. Инструмент заблокирован. Удалите migrate/setup.php в файловом менеджере.',
+        'import' => 'Импортировать',
+        'install' => 'Установите Zonely и поместите папку migrate рядом с index.php.',
+        'https' => 'Откройте страницу по HTTPS.',
+        'completed' => 'Перенос завершён. Удалите migrate/setup.php.',
+        'reload' => 'Обновите страницу.',
+        'invalid' => 'Код неверен или истёк.',
+        'auth' => 'Сначала подтвердите доступ.',
+        'failure' => 'Проверьте установку, исходные данные и подключение к базе данных.',
+        'license' => 'Откройте сайт для обновления лицензии и вернитесь сюда.',
+        'request' => 'Не удалось выполнить запрос. Проверьте ограничения PHP и обновите страницу.',
+        'other' => 'Другая',
+        'headless' => 'Токен Headless',
+        'storeId' => 'ID магазина',
+        'sourceError' => 'Проверьте адрес источника, ключ API и права доступа.',
+        'permission' => 'Проверьте права на файлы и папки.',
+        'price' => 'Введите цены в целых кредитах.',
+        'conflict' => 'Проверьте конфликты записей.',
+        'confirm' => 'Проверьте данные и подтвердите наличие резервной копии.',
+        'mapping' => 'Проверьте сопоставление записей.',
+        'image' => 'Изображение отсутствует или повреждено.',
+        'access' => 'Проверьте доступ к содержимому.',
+        'skipped' => 'Часть исходных данных недоступна или неполна.',
+        'delivery' => 'Проверьте настройки выдачи и ролей.',
+        'reset' => 'Требуется сброс пароля.',
+        'balance' => 'Проверьте баланс и перевод в кредиты.',
+        'owner' => 'Проверьте имя пользователя редактора.',
+        'changed' => 'Источник изменился. Повторите предпросмотр.',
+        'restart' => 'Начните перенос заново.',
+        'limits' => 'Достигнут лимит переноса. Проверьте размер файла.',
+        'language' => 'Используется язык по умолчанию.',
+    ],
+    'sv' => [
+        'verify' => 'Bekräfta åtkomst',
+        'instruction' => 'Öppna den privata mappen bredvid webbplatsens rotmapp i filhanteraren. Kopiera engångskoden från',
+        'code' => 'Åtkomstkod',
+        'choose' => 'Välj källa',
+        'platform' => 'Plattform',
+        'address' => 'Tidigare webbadress',
+        'file' => 'Exportfil',
+        'example' => 'Hämta exempel',
+        'optional' => 'valfritt',
+        'fromFile' => 'Importera från fil',
+        'destination' => 'Inställningar för målwebbplatsen',
+        'game' => 'Spel',
+        'editor' => 'Redaktörens användarnamn',
+        'first' => 'Första kontot',
+        'review' => 'Granska överföringen',
+        'pricing' => 'Ange priser i webbplatsens krediter. Ställ in leveranskommandon och roller i kontrollpanelen efter importen.',
+        'manual' => 'Jag har granskat priserna och kommer att ställa in leverans och roller.',
+        'backup' => 'Jag har säkerhetskopierat databasen och bilderna. Importera och ta bort verktyget när allt har verifierats.',
+        'verified' => 'Överföringen har verifierats',
+        'close' => 'Stäng',
+        'back' => 'Tillbaka',
+        'next' => 'Nästa',
+        'preview' => 'Förhandsvisa',
+        'check' => 'Kontrollera överföring',
+        'visit' => 'Till webbplatsen',
+        'crafter' => 'Crafter Apps-token (valfritt)',
+        'api' => 'API-nyckel',
+        'scope' => 'Utan token importeras bara offentligt innehåll. Konton och beställningar kräver behörighet.',
+        'json' => 'Kontrollera JSON-filen och källadressen.',
+        'domain' => 'Ange bara den gamla domänen.',
+        'size' => 'Välj en JSON-fil på högst 12 MiB.',
+        'reading' => 'Läser källan…',
+        'members' => 'Medlemmar',
+        'categories' => 'Kategorier',
+        'products' => 'Produkter',
+        'orders' => 'Beställningar',
+        'images' => 'Bilder',
+        'reviewWarnings' => 'Granska varningar',
+        'importing' => 'Importerar…',
+        'checking' => 'Kontrollerar…',
+        'records' => 'Verifierade poster',
+        'warnings' => 'Varningar',
+        'removed' => 'Mappen migrate togs bort. Kontrollera webbplatsen innan du öppnar butiken igen.',
+        'kept' => 'Verktyget togs bort. Mappen migrate och övriga filer finns kvar.',
+        'locked' => 'Importen är klar. Verktyget är låst. Ta bort migrate/setup.php i filhanteraren.',
+        'import' => 'Importera',
+        'install' => 'Installera Zonely och lägg mappen migrate bredvid index.php.',
+        'https' => 'Öppna sidan via HTTPS.',
+        'completed' => 'Överföringen är klar. Ta bort migrate/setup.php.',
+        'reload' => 'Ladda om sidan.',
+        'invalid' => 'Koden är felaktig eller har gått ut.',
+        'auth' => 'Bekräfta din åtkomst först.',
+        'failure' => 'Kontrollera installationen, källdata och databasanslutningen.',
+        'license' => 'Öppna webbplatsen för att uppdatera licensen och gå sedan tillbaka hit.',
+        'request' => 'Begäran misslyckades. Kontrollera PHP-gränserna och ladda om.',
+        'other' => 'Annat',
+        'headless' => 'Headless-token',
+        'storeId' => 'Butiks-ID',
+        'sourceError' => 'Kontrollera källadressen, API-nyckeln och behörigheterna.',
+        'permission' => 'Kontrollera fil- och mappbehörigheter.',
+        'price' => 'Ange priser i hela krediter.',
+        'conflict' => 'Kontrollera om poster krockar.',
+        'confirm' => 'Granska uppgifterna och bekräfta säkerhetskopian.',
+        'mapping' => 'Kontrollera hur posterna har kopplats.',
+        'image' => 'Bilden saknas eller är ogiltig.',
+        'access' => 'Kontrollera åtkomsten till innehållet.',
+        'skipped' => 'Vissa källdata saknas eller är ofullständiga.',
+        'delivery' => 'Kontrollera leverans och roller.',
+        'reset' => 'Lösenordet måste återställas.',
+        'balance' => 'Kontrollera saldot och omräkningen till krediter.',
+        'owner' => 'Kontrollera redaktörens användarnamn.',
+        'changed' => 'Källan har ändrats. Förhandsvisa igen.',
+        'restart' => 'Starta om överföringen.',
+        'limits' => 'Överföringsgränsen nådd. Kontrollera filstorleken.',
+        'language' => 'Standardspråket används.',
+    ],
+    'tr' => [
+        'verify' => 'Erişimi doğrulayın',
+        'instruction' => 'Dosya yöneticisinde sitenizin ana dizininin yanındaki özel klasörü açın. Tek kullanımlık kodu şu dosyadan kopyalayın',
+        'code' => 'Erişim kodu',
+        'choose' => 'Kaynağınızı seçin',
+        'platform' => 'Yazılım',
+        'address' => 'Eski site adresi',
+        'file' => 'Dışa aktarılan dosya',
+        'example' => 'Örnek indir',
+        'optional' => 'isteğe bağlı',
+        'fromFile' => 'Dosyadan aktar',
+        'destination' => 'Hedef site ayarları',
+        'game' => 'Oyun',
+        'editor' => 'Yayıncının kullanıcı adı',
+        'first' => 'İlk kurulan hesap',
+        'review' => 'Aktarımı inceleyin',
+        'pricing' => 'Fiyatları site kredisi olarak belirleyin. Aktarımdan sonra teslimat komutlarını ve rolleri panelden ayarlayın.',
+        'manual' => 'Fiyatları kontrol ettim. Teslimatı ve rolleri ayarlayacağım.',
+        'backup' => 'Veritabanını ve görselleri yedekledim. Aktarımı onaylıyorum. Başarıyla tamamlandığında araç silinsin.',
+        'verified' => 'Aktarım doğrulandı',
+        'close' => 'Kapat',
+        'back' => 'Geri',
+        'next' => 'İleri',
+        'preview' => 'Önizle',
+        'check' => 'Aktarımı kontrol et',
+        'visit' => 'Siteye git',
+        'crafter' => 'Crafter Apps anahtarı (isteğe bağlı)',
+        'api' => 'API anahtarı',
+        'scope' => 'Anahtarsız yalnızca herkese açık içerikler aktarılır. Üyeler ve siparişler için yetki gerekir.',
+        'json' => 'JSON dosyasını ve kaynak adresini kontrol edin.',
+        'domain' => 'Yalnızca eski sitenin alan adını girin.',
+        'size' => 'En fazla 12 MiB boyutunda bir JSON dosyası seçin.',
+        'reading' => 'Kaynak okunuyor…',
+        'members' => 'Üye',
+        'categories' => 'Kategori',
+        'products' => 'Ürün',
+        'orders' => 'Sipariş',
+        'images' => 'Görsel',
+        'reviewWarnings' => 'İncelenecek uyarılar',
+        'importing' => 'Aktarılıyor…',
+        'checking' => 'Kontrol ediliyor…',
+        'records' => 'Doğrulanan kayıtlar',
+        'warnings' => 'Uyarılar',
+        'removed' => 'migrate klasörü silindi. Mağazayı açmadan önce sitenizi kontrol edin.',
+        'kept' => 'Araç silindi. migrate klasörü ve içindeki diğer dosyalar korundu.',
+        'locked' => 'Aktarım tamamlandı. Araç kilitlendi. Dosya yöneticisinden migrate/setup.php dosyasını silin.',
+        'import' => 'Aktarımı başlat',
+        'install' => 'Zonely’yi kurun ve migrate klasörünü index.php ile aynı dizine yerleştirin.',
+        'https' => 'Sayfayı HTTPS üzerinden açın.',
+        'completed' => 'Aktarım tamamlandı. migrate/setup.php dosyasını silin.',
+        'reload' => 'Sayfayı yenileyin.',
+        'invalid' => 'Kod hatalı veya süresi dolmuş.',
+        'auth' => 'Önce erişimi doğrulayın.',
+        'failure' => 'Kurulumu, kaynak verilerini ve veritabanı bağlantısını kontrol edin.',
+        'license' => 'Lisansı yenilemek için sitenizi açıp buraya dönün.',
+        'request' => 'İstek tamamlanamadı. PHP sınırlarını kontrol edip sayfayı yenileyin.',
+        'other' => 'Diğer',
+        'headless' => 'Headless anahtarı',
+        'storeId' => 'Mağaza kimliği',
+        'sourceError' => 'Kaynak adresini, API anahtarını ve erişim izinlerini kontrol edin.',
+        'permission' => 'Dosya ve klasör izinlerini kontrol edin.',
+        'price' => 'Ürün fiyatlarını tam sayı olarak kredi cinsinden girin.',
+        'conflict' => 'Çakışan kayıtları kontrol edin.',
+        'confirm' => 'Verileri inceleyip yedeğinizi onaylayın.',
+        'mapping' => 'Kayıt eşleştirmesini kontrol edin.',
+        'image' => 'Görsel eksik veya geçersiz.',
+        'access' => 'İçeriğe erişim iznini kontrol edin.',
+        'skipped' => 'Bazı kaynak verileri eksik veya kullanılamıyor.',
+        'delivery' => 'Teslimat ve rol ayarlarını kontrol edin.',
+        'reset' => 'Parola sıfırlanmalı.',
+        'balance' => 'Bakiyeyi ve kredi dönüşümünü kontrol edin.',
+        'owner' => 'Yayıncının kullanıcı adını kontrol edin.',
+        'changed' => 'Kaynak değişti. Yeniden önizleyin.',
+        'restart' => 'Aktarımı yeniden başlatın.',
+        'limits' => 'Aktarım sınırına ulaşıldı. Dosya boyutunu kontrol edin.',
+        'language' => 'Varsayılan dil kullanılıyor.',
+    ],
+    'vi' => [
+        'verify' => 'Xác minh quyền truy cập',
+        'instruction' => 'Trong trình quản lý tệp, mở thư mục riêng bên cạnh thư mục gốc của trang web. Sao chép mã dùng một lần từ',
+        'code' => 'Mã truy cập',
+        'choose' => 'Chọn nguồn',
+        'platform' => 'Nền tảng',
+        'address' => 'Địa chỉ trang web cũ',
+        'file' => 'Tệp xuất',
+        'example' => 'Tải tệp mẫu',
+        'optional' => 'không bắt buộc',
+        'fromFile' => 'Nhập từ tệp',
+        'destination' => 'Cài đặt trang đích',
+        'game' => 'Trò chơi',
+        'editor' => 'Tên đăng nhập của biên tập viên',
+        'first' => 'Tài khoản đầu tiên',
+        'review' => 'Xem lại dữ liệu',
+        'pricing' => 'Nhập giá theo tín dụng của trang web. Sau khi nhập dữ liệu, hãy thiết lập lệnh giao hàng và vai trò trong bảng quản trị.',
+        'manual' => 'Tôi đã kiểm tra giá và sẽ thiết lập giao hàng và vai trò.',
+        'backup' => 'Tôi đã sao lưu cơ sở dữ liệu và hình ảnh. Nhập dữ liệu và xóa công cụ sau khi xác minh thành công.',
+        'verified' => 'Đã xác minh dữ liệu',
+        'close' => 'Đóng',
+        'back' => 'Quay lại',
+        'next' => 'Tiếp theo',
+        'preview' => 'Xem trước',
+        'check' => 'Kiểm tra dữ liệu',
+        'visit' => 'Mở trang web',
+        'crafter' => 'Mã Crafter Apps (không bắt buộc)',
+        'api' => 'Khóa API',
+        'scope' => 'Nếu không có mã, chỉ nội dung công khai được nhập. Tài khoản và đơn hàng cần được cấp quyền.',
+        'json' => 'Kiểm tra tệp JSON và địa chỉ nguồn.',
+        'domain' => 'Chỉ nhập tên miền cũ.',
+        'size' => 'Chọn tệp JSON tối đa 12 MiB.',
+        'reading' => 'Đang đọc nguồn…',
+        'members' => 'Thành viên',
+        'categories' => 'Danh mục',
+        'products' => 'Sản phẩm',
+        'orders' => 'Đơn hàng',
+        'images' => 'Hình ảnh',
+        'reviewWarnings' => 'Xem cảnh báo',
+        'importing' => 'Đang nhập…',
+        'checking' => 'Đang kiểm tra…',
+        'records' => 'Bản ghi đã xác minh',
+        'warnings' => 'Cảnh báo',
+        'removed' => 'Đã xóa thư mục migrate. Kiểm tra trang web trước khi mở lại cửa hàng.',
+        'kept' => 'Đã xóa công cụ. Thư mục migrate và các tệp khác vẫn được giữ lại.',
+        'locked' => 'Đã nhập xong. Công cụ bị khóa. Xóa migrate/setup.php trong trình quản lý tệp.',
+        'import' => 'Nhập dữ liệu',
+        'install' => 'Cài đặt Zonely và đặt thư mục migrate bên cạnh index.php.',
+        'https' => 'Mở trang này qua HTTPS.',
+        'completed' => 'Đã chuyển xong. Xóa migrate/setup.php.',
+        'reload' => 'Tải lại trang.',
+        'invalid' => 'Mã không đúng hoặc đã hết hạn.',
+        'auth' => 'Hãy xác minh quyền truy cập trước.',
+        'failure' => 'Kiểm tra cài đặt, dữ liệu nguồn và kết nối cơ sở dữ liệu.',
+        'license' => 'Mở trang web để cập nhật giấy phép rồi quay lại đây.',
+        'request' => 'Yêu cầu không thành công. Kiểm tra giới hạn PHP và tải lại.',
+        'other' => 'Khác',
+        'headless' => 'Mã Headless',
+        'storeId' => 'ID cửa hàng',
+        'sourceError' => 'Kiểm tra địa chỉ nguồn, khóa API và quyền truy cập.',
+        'permission' => 'Kiểm tra quyền của tệp và thư mục.',
+        'price' => 'Nhập giá theo số tín dụng nguyên.',
+        'conflict' => 'Kiểm tra các bản ghi xung đột.',
+        'confirm' => 'Kiểm tra dữ liệu và xác nhận bản sao lưu.',
+        'mapping' => 'Kiểm tra liên kết giữa các bản ghi.',
+        'image' => 'Ảnh bị thiếu hoặc không hợp lệ.',
+        'access' => 'Kiểm tra quyền truy cập nội dung này.',
+        'skipped' => 'Một số dữ liệu nguồn bị thiếu hoặc không có sẵn.',
+        'delivery' => 'Kiểm tra thiết lập giao hàng và vai trò.',
+        'reset' => 'Cần đặt lại mật khẩu.',
+        'balance' => 'Kiểm tra số dư và quy đổi tín dụng.',
+        'owner' => 'Kiểm tra tên đăng nhập của biên tập viên.',
+        'changed' => 'Nguồn đã thay đổi. Hãy xem trước lại.',
+        'restart' => 'Bắt đầu chuyển lại.',
+        'limits' => 'Đã đạt giới hạn chuyển dữ liệu. Kiểm tra kích thước tệp.',
+        'language' => 'Đang dùng ngôn ngữ mặc định.',
+    ],
+    'zh-CN' => [
+        'verify' => '验证访问权限',
+        'instruction' => '在文件管理器中打开与网站根目录同级的私有文件夹，从以下文件复制一次性验证码',
+        'code' => '验证码',
+        'choose' => '选择数据源',
+        'platform' => '平台',
+        'address' => '原网站地址',
+        'file' => '网站导出文件',
+        'example' => '下载示例',
+        'optional' => '可选',
+        'fromFile' => '从文件导入',
+        'destination' => '目标网站设置',
+        'game' => '游戏',
+        'editor' => '编辑用户名',
+        'first' => '首个创建的账号',
+        'review' => '核对迁移数据',
+        'pricing' => '请用网站积分设置价格。导入后，请在管理面板中配置发货命令和角色。',
+        'manual' => '我已核对价格，稍后将配置发货和角色。',
+        'backup' => '我已备份数据库和图片。同意导入数据并在验证成功后删除工具。',
+        'verified' => '迁移验证通过',
+        'close' => '关闭',
+        'back' => '上一步',
+        'next' => '下一步',
+        'preview' => '预览',
+        'check' => '检查迁移数据',
+        'visit' => '访问网站',
+        'crafter' => 'Crafter Apps 令牌（可选）',
+        'api' => 'API 密钥',
+        'scope' => '未提供令牌时仅导入公开内容。导入账号和订单需要授权。',
+        'json' => '请检查 JSON 文件和源网站地址。',
+        'domain' => '请仅输入原网站域名。',
+        'size' => '请选择不超过 12 MiB 的 JSON 文件。',
+        'reading' => '正在读取数据源…',
+        'members' => '成员',
+        'categories' => '分类',
+        'products' => '商品',
+        'orders' => '订单',
+        'images' => '图片',
+        'reviewWarnings' => '查看警告',
+        'importing' => '正在导入…',
+        'checking' => '正在检查…',
+        'records' => '已验证的记录',
+        'warnings' => '警告',
+        'removed' => '已删除 migrate 文件夹。重新开放商店前请检查网站。',
+        'kept' => '已移除工具，保留了 migrate 文件夹和其他文件。',
+        'locked' => '导入已完成，工具已锁定。请在文件管理器中删除 migrate/setup.php。',
+        'import' => '开始导入',
+        'install' => '安装 Zonely 后，将 migrate 文件夹放在 index.php 所在目录。',
+        'https' => '请通过 HTTPS 打开此页面。',
+        'completed' => '迁移已完成，请删除 migrate/setup.php。',
+        'reload' => '请刷新页面。',
+        'invalid' => '验证码不正确或已过期。',
+        'auth' => '请先验证访问权限。',
+        'failure' => '请检查安装配置、源数据和数据库连接。',
+        'license' => '请打开网站刷新许可状态，然后返回此页面。',
+        'request' => '请求失败。请检查 PHP 限制并刷新页面。',
+        'other' => '其他',
+        'headless' => 'Headless 令牌',
+        'storeId' => '商店 ID',
+        'sourceError' => '请检查数据源地址、API 密钥和访问权限。',
+        'permission' => '请检查文件和文件夹权限。',
+        'price' => '请使用整数积分设置商品价格。',
+        'conflict' => '请检查冲突的记录。',
+        'confirm' => '请核对数据并确认已备份。',
+        'mapping' => '请检查记录的对应关系。',
+        'image' => '图片缺失或无效。',
+        'access' => '请检查此内容的访问权限。',
+        'skipped' => '部分源数据不可用或不完整。',
+        'delivery' => '请检查发货和角色设置。',
+        'reset' => '需要重置密码。',
+        'balance' => '请核对余额和积分换算。',
+        'owner' => '请检查编辑用户名。',
+        'changed' => '数据源已更改，请重新预览。',
+        'restart' => '请重新开始迁移。',
+        'limits' => '已达到传输上限，请检查文件大小。',
+        'language' => '正在使用默认语言。',
+    ],
+];
+
+function zmLocale(): string
 {
-    return str_starts_with(strtolower($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''), 'tr') ? $turkish : $english;
+    static $choice = null;
+    if ($choice !== null) {
+        return $choice;
+    }
+    $supported = ['pt' => 'pt-BR', 'zh' => 'zh-CN', 'no' => 'nb', 'nn' => 'nb'];
+    foreach (array_keys(ZM_TEXT) as $locale) {
+        $supported[strtolower($locale)] = $locale;
+    }
+    $ranked = [];
+    foreach (explode(',', substr((string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''), 0, 4096)) as $entry) {
+        if (!preg_match('/^\s*([a-z]{2,8}(?:[-_][a-z0-9]{1,8})*|\*)\s*(?:;\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?|\.\d{1,3}))?\s*$/iD', $entry, $match)) {
+            continue;
+        }
+        $tag = strtolower(str_replace('_', '-', $match[1]));
+        $locale = $supported[$tag] ?? $supported[explode('-', $tag)[0]] ?? null;
+        if ($locale === null) {
+            continue;
+        }
+        $weight = (float)($match[2] ?? 1);
+        $ranked[$locale] = max($weight, $ranked[$locale] ?? 0);
+    }
+    $choice = 'en';
+    $best = 0;
+    foreach ($ranked as $locale => $weight) {
+        if ($weight > $best) {
+            $choice = $locale;
+            $best = $weight;
+        }
+    }
+    return $choice;
 }
+
+function tr(string $key): string
+{
+    return ZM_TEXT[zmLocale()][$key] ?? ZM_TEXT['en'][$key] ?? ZM_TEXT['en']['failure'];
+}
+
+function labelFor(string $key): string
+{
+    return htmlspecialchars(tr($key), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function userMessage(Throwable $error): string
+{
+    if (!($error instanceof DomainException)) {
+        return tr('failure');
+    }
+    $raw = $error->getMessage();
+    if (in_array($raw, ZM_TEXT[zmLocale()], true)) {
+        return $raw;
+    }
+    $key = match (true) {
+        preg_match('/signed|certificate|license/i', $raw) === 1 => 'license',
+        preg_match('/already completed/i', $raw) === 1 => 'completed',
+        preg_match('/access required|session expired/i', $raw) === 1 => 'auth',
+        preg_match('/changed|digest|verification failed|manifest/i', $raw) === 1 => 'changed',
+        preg_match('/too large|size|limit|oversize/i', $raw) === 1 => 'limits',
+        preg_match('/writ|permissions|save|directory|private|file system/i', $raw) === 1 => 'permission',
+        preg_match('/image|media/i', $raw) === 1 => 'image',
+        preg_match('/owner|editor/i', $raw) === 1 => 'owner',
+        preg_match('/price|credits/i', $raw) === 1 => 'price',
+        preg_match('/backup/i', $raw) === 1 => 'confirm',
+        preg_match('/role|delivery/i', $raw) === 1 => 'delivery',
+        preg_match('/duplicate|conflict|already exists|collision/i', $raw) === 1 => 'conflict',
+        preg_match('/restart|expired|step/i', $raw) === 1 => 'restart',
+        preg_match('/source|address|domain|https|dns|host|url|store|provider|remote|request|headers/i', $raw) === 1 => 'sourceError',
+        default => 'failure',
+    };
+    return tr($key);
+}
+
 function reply(array $data, int $status = 200): never
 {
     header('Content-Type: application/json; charset=utf-8');
@@ -87,7 +1699,7 @@ function privateRoot(): string
     check(
         $doc && $private && is_dir($private) && is_writable($private) && is_file($private.'/local.json') && is_file($private.'/license.json') &&
         is_file(ZM_ROOT.'/Files/Src/Install/issuer.pub') && is_dir(ZM_ROOT.'/Files/Assets/img'),
-        tr('Place the migrate folder next to index.php after installing Zonely.', 'Önce Zonely’yi kurun. migrate klasörünü index.php ile aynı dizine yerleştirin.')
+        tr('install')
     );
     foreach ([$doc,ZM_ROOT] as $root) {
         check(!str_starts_with(strtolower($private.DIRECTORY_SEPARATOR), strtolower($root.DIRECTORY_SEPARATOR)), 'The private directory must be outside the document root.');
@@ -100,11 +1712,11 @@ function migrationSession(string $private, string $action): void
     $host = preg_replace('/:\d+$/D', '', $host);
     check(filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) !== false, 'Use the installed domain.');
     $https = in_array(strtolower($_SERVER['HTTPS'] ?? ''), ['1','on'], true);
-    check($https, tr('Open this page over HTTPS.', 'Sayfayı HTTPS üzerinden açın.'));
+    check($https, tr('https'));
     $path = $_SERVER['SCRIPT_NAME'] ?? '';
     check(str_ends_with($path, '/migrate/setup.php'), 'Open migrate/setup.php.');
     check(preg_match('~^/[A-Za-z0-9_./-]+\.php$~D', $path) === 1, 'Invalid script path.');
-    check(!file_exists($private.'/migration-complete.lock'), tr('Transfer completed. Remove the migration file.', 'Aktarım tamamlandı. Aktarım dosyasını silin.'));
+    check(!file_exists($private.'/migration-complete.lock'), tr('completed'));
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
     session_name('ZONELYMIGRATION');
@@ -118,13 +1730,13 @@ function migrationSession(string $private, string $action): void
     if ($action !== '') {
         if (!hash_equals($_SESSION['csrf'], (string)($_SERVER['HTTP_X_MIGRATION_TOKEN'] ?? '')) ||
             !in_array($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin', ['same-origin','none'], true)) {
-            reply(['error' => tr('Reload the page.', 'Sayfayı yenileyin.')], 403);
+            reply(['error' => tr('reload')], 403);
         }
     }
     if ($action === 'unlock') {
         $value = requestData()['code'] ?? null;
         check(is_string($value) && is_file($key) && !is_link($key) && filemtime($key) > $now - 1800 &&
-            preg_match('/^[a-f0-9]{32}$/D', $value) && hash_equals(trim(siteRead($key, 100)), $value), tr('Incorrect or expired access code.', 'Erişim kodu hatalı veya süresi dolmuş.'));
+            preg_match('/^[a-f0-9]{32}$/D', $value) && hash_equals(trim(siteRead($key, 100)), $value), tr('invalid'));
         check(unlink($key), 'Unable to consume the access code.');
         session_regenerate_id(true);
         $_SESSION['owner'] = bin2hex(random_bytes(16));
@@ -134,7 +1746,7 @@ function migrationSession(string $private, string $action): void
     }
     if (empty($_SESSION['owner'])) {
         if ($action !== '') {
-            reply(['error' => tr('Access required.', 'Erişim gerekli.')], 403);
+            reply(['error' => tr('auth')], 403);
         }
         if (is_file($key) && filemtime($key) <= $now - 1800) {
             unlink($key);
@@ -159,6 +1771,8 @@ function serve(): void
     }
     $nonce = base64_encode(random_bytes(24));
     header('Cache-Control: no-store, private');
+    header('Content-Language: '.zmLocale());
+    header('Vary: Accept-Language', false);
     header('Referrer-Policy: no-referrer');
     header('X-Frame-Options: DENY');
     header('X-Content-Type-Options: nosniff');
@@ -166,13 +1780,13 @@ function serve(): void
     header("Content-Security-Policy: default-src 'none'; script-src 'nonce-$nonce'; style-src 'self' 'nonce-$nonce'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     $get = ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET';
     if (!$get && ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
-        reply(['error' => 'Method not allowed'], 405);
+        reply(['error' => tr('request')], 405);
     }
     try {
         $private = privateRoot();
         $lock = fopen($private.'/migration.lock', 'c');
         check($lock !== false && flock($lock, LOCK_EX), 'Migration is busy.');
-        check(!file_exists($private.'/migration-complete.lock'), 'Transfer already completed.');
+        check(!file_exists($private.'/migration-complete.lock'), tr('completed'));
         $action = $get ? '' : ($_SERVER['HTTP_X_MIGRATION_ACTION'] ?? 'invalid');
         check($get || $action !== '', 'Missing action.');
         migrationSession($private, $action);
@@ -216,9 +1830,9 @@ function serve(): void
         if (in_array($action, ['review','apply'], true) && isset($job['digest'])) {
             runImport($private, $folder, $job, requestData(), $action === 'apply');
         }
-        reply(['error' => 'Invalid step.'], 409);
+        reply(['error' => tr('restart')], 409);
     } catch (Throwable $e) {
-        $message = $e instanceof DomainException ? $e->getMessage() : tr('Check the installation, source data and database connection.', 'Kurulumu, kaynak verilerini ve veritabanı bağlantısını kontrol edin.');
+        $message = userMessage($e);
         if (!$get) {
             reply(['error' => $message], 422);
         }
@@ -387,7 +2001,7 @@ function installedSite(string $private): array
     if (str_starts_with($id, 'start-') || ($license['plan'] ?? '') === 'start') {
         check(($license['kind'] ?? null) === 'start.license' && ($license['plan'] ?? '') === 'start' && str_starts_with($id, 'start-'), 'Invalid license.');
         $id = substr($id, 6);
-        $msg = tr('Open your site to refresh its license, then return here.', 'Lisansı yenilemek için sitenizin ana sayfasını açıp buraya dönün.');
+        $msg = tr('license');
         check(is_file($private.'/start-status.json'), $msg);
         [$status] = signedData($private.'/start-status.json');
         check(($status['kind'] ?? '') === 'start.status' && ($status['certificate'] ?? '') === $hash && !empty($status['active']) &&
@@ -2566,12 +4180,12 @@ function zonelyMigrationWrite(PDO $db, array $manifest, string $directory, strin
 function renderWizard(string $nonce): void
 {
     $open = isset($_SESSION['owner']);
-    $language = tr('en', 'tr');
+    $language = zmLocale();
     $token = $_SESSION['csrf'];
     header('Content-Type: text/html; charset=utf-8');
     ?>
 <!doctype html>
-<html lang="<?= $language ?>" data-sq-mode="dark" data-bs-theme="dark">
+<html lang="<?= $language ?>" dir="<?= $language === 'ar' ? 'rtl' : 'ltr' ?>" data-sq-mode="dark" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -4469,6 +6083,20 @@ function renderWizard(string $nonce): void
 #confirmation{scroll-margin-bottom:125px;margin-top:24px}
 .sq-action-dock #prev[hidden]{display:none!important}
 @media(max-width:560px){#sqInstallDynamicTitle{font-size:clamp(27px,8vw,42px);letter-spacing:-.045em;overflow-wrap:anywhere}#zonely_stepper_form .zm-step p{font-size:15px}}
+#counts div{overflow-wrap:anywhere}
+#zonely_stepper_form .choice,#zonely_stepper_form label,#zonely_stepper_form .zm-step p{overflow-wrap:anywhere}
+html[dir="rtl"] .sq-install-head,html[dir="rtl"] .zm-step{text-align:right!important}
+html[dir="rtl"] :is(.zm-step,.sq-action-dock,.sq-install-head) *{letter-spacing:normal!important}
+html[dir="rtl"] .zm-step [dir="ltr"]{text-align:left!important;unicode-bidi:isolate}
+html:is([lang="ar"],[lang="hi"],[lang="zh-CN"],[lang="ja"]) #sqInstallDynamicTitle{letter-spacing:normal!important;line-height:1.25!important}
+#sqInstallDynamicTitle{overflow-wrap:anywhere}
+@media(max-width:720px){
+.sq-action-dock>div{min-width:0!important}
+.sq-action-dock #prev,.sq-action-dock #next{white-space:normal!important;line-height:1.25!important;height:auto!important;min-height:52px!important;padding:10px 13px!important;overflow-wrap:anywhere}
+#zonely_stepper_form .zm-step{max-width:100%!important;padding-bottom:32px}
+#zonely_stepper_form #counts{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+#sqInstallDynamicTitle{font-size:clamp(26px,7.6vw,42px)!important;line-height:1.12!important}
+}
 </style>
 </head>
 <body class="dark-theme">
@@ -4484,61 +6112,61 @@ function renderWizard(string $nonce): void
 <div class="zm-step sq-db-box">
 <?php if (!$open): ?>
 <form id="login">
-<h1><?= tr('Verify access', 'Erişimi doğrulayın') ?></h1>
-<p><?= tr('In File Manager, open the private folder next to your website directory. Copy the code from', 'Dosya yöneticisinde site klasörünüzün yanındaki özel klasörü açın. Tek kullanımlık kodu bu dosyadan kopyalayın') ?> <b dir="ltr">.premium2/migration-key.txt</b></p>
-<label for="code"><?= tr('Access code', 'Erişim kodu') ?></label>
-<input class="form-control form-control-solid" id="code" autocomplete="one-time-code" type="password" required maxlength="64" autofocus>
+<h1><?= labelFor('verify') ?></h1>
+<p><?= labelFor('instruction') ?> <b dir="ltr">.premium2/migration-key.txt</b></p>
+<label for="code"><?= labelFor('code') ?></label>
+<input class="form-control form-control-solid" dir="ltr" id="code" autocomplete="one-time-code" type="password" required maxlength="64" autofocus>
 <button type="submit" hidden></button>
 </form>
 <?php else: ?>
 <form id="setup">
-<h1><?= tr('Choose your source', 'Kaynağınızı seçin') ?></h1>
-<label for="provider"><?= tr('Platform', 'Yazılım') ?></label>
+<h1><?= labelFor('choose') ?></h1>
+<label for="provider"><?= labelFor('platform') ?></label>
 <select class="form-control form-control-solid" id="provider">
 <?php foreach (ZM_SOURCES as $slug => $name):?>
 <option value="<?= $slug ?>"><?= $name ?></option>
 <?php endforeach; ?>
 </select>
 <div id="online">
-<label for="host"><?= tr('Previous site address', 'Eski site adresi') ?></label>
-<input class="form-control form-control-solid" id="host" placeholder="example.com" autocapitalize="off" autocomplete="off" spellcheck="false">
+<label for="host"><?= labelFor('address') ?></label>
+<input class="form-control form-control-solid" dir="ltr" id="host" placeholder="example.com" autocapitalize="off" autocomplete="off" spellcheck="false">
 <label for="key" id="keylabel">API</label>
-<input class="form-control form-control-solid" id="key" type="password" maxlength="533" autocomplete="off">
+<input class="form-control form-control-solid" dir="ltr" id="key" type="password" maxlength="533" autocomplete="off">
 <small id="help"></small>
 </div>
 <div id="offline" hidden>
-<label for="legacy"><?= tr('Site export', 'Site dışa aktarımı') ?> · JSON</label>
+<label for="legacy"><?= labelFor('file') ?> · JSON</label>
 <input class="form-control form-control-solid" type="file" id="legacy" accept=".json">
-<small id="sample" hidden><a href="data:application/json;base64,ewogICJmb3JtYXQiOiAiem9uZWx5LmN1c3RvbS52MSIsCiAgInNvdXJjZSI6ICJodHRwczovL3NvdXJjZS5leGFtcGxlIiwKICAic2V0dGluZ3MiOiB7CiAgICAibmFtZSI6ICJFeGFtcGxlIFN0b3JlIiwKICAgICJzbG9nYW4iOiAiU3RvcmUgYW5kIGNvbW11bml0eSIsCiAgICAiZGVzY3JpcHRpb24iOiAiRXhhbXBsZSBzaXRlIiwKICAgICJsb2NhbGUiOiAiZW5fVVMiLAogICAgImxvZ28iOiAiYnJhbmQvbG9nby5wbmciLAogICAgImljb24iOiAiYnJhbmQvbG9nby5wbmciLAogICAgInVzZXNTaXRlTW9uZXkiOiB0cnVlCiAgfSwKICAidGFibGVzIjogewogICAgInVzZXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAibmFtZSI6ICJFeGFtcGxlUGxheWVyIiwKICAgICAgICAiZW1haWwiOiAicGxheWVyQGV4YW1wbGUuaW52YWxpZCIsCiAgICAgICAgIm1vbmV5IjogNDAsCiAgICAgICAgImNyZWF0ZWRfYXQiOiAiMjAyNS0xMS0yOVQxMjowMDowMFoiCiAgICAgIH0KICAgIF0sCiAgICAic2hvcF9jYXRlZ29yaWVzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAibmFtZSI6ICJQYWNrYWdlcyIsCiAgICAgICAgInNsdWciOiAicGFja2FnZXMiLAogICAgICAgICJpc19lbmFibGVkIjogdHJ1ZQogICAgICB9CiAgICBdLAogICAgInNob3BfcGFja2FnZXMiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAxLAogICAgICAgICJjYXRlZ29yeV9pZCI6IDEsCiAgICAgICAgIm5hbWUiOiAiVklQIiwKICAgICAgICAicHJpY2UiOiAyNSwKICAgICAgICAiaW1hZ2UiOiAidmlwLnBuZyIsCiAgICAgICAgImRlc2NyaXB0aW9uIjogIjxwPlZJUCBtZW1iZXJzaGlwPC9wPiIsCiAgICAgICAgImlzX2VuYWJsZWQiOiB0cnVlCiAgICAgIH0KICAgIF0sCiAgICAic2hvcF9wYXltZW50cyI6IFsKICAgICAgewogICAgICAgICJpZCI6IDEsCiAgICAgICAgInVzZXJfaWQiOiAxLAogICAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgICAiY3VycmVuY3kiOiAiVFJZIiwKICAgICAgICAicHJpY2UiOiAiMjUuMDAiLAogICAgICAgICJjcmVhdGVkX2F0IjogIjIwMjUtMTEtMjlUMTM6MDA6MDBaIgogICAgICB9CiAgICBdLAogICAgInNob3BfcGF5bWVudF9pdGVtcyI6IFsKICAgICAgewogICAgICAgICJpZCI6IDEsCiAgICAgICAgInBheW1lbnRfaWQiOiAxLAogICAgICAgICJidXlhYmxlX2lkIjogMSwKICAgICAgICAiYnV5YWJsZV90eXBlIjogInNob3AucGFja2FnZXMiLAogICAgICAgICJuYW1lIjogIlZJUCIsCiAgICAgICAgInF1YW50aXR5IjogMSwKICAgICAgICAicHJpY2UiOiAiMjUuMDAiCiAgICAgIH0KICAgIF0KICB9LAogICJtZWRpYSI6IHsKICAgICJicmFuZC9sb2dvLnBuZyI6ICJpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQUVBQUFBQkNBUUFBQUMxSEF3Q0FBQUFDMGxFUVZSNDJtUDgveDhBQXdNQ0FPK2pCdjhBQUFBQVNVVk9SSzVDWUlJPSIsCiAgICAicG9zdHMva2FwYWsucG5nIjogImlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFBRUFBQUFCQ0FRQUFBQzFIQXdDQUFBQUMwbEVRVlI0Mm1QOC94OEFBd01DQU8rakJ2OEFBQUFBU1VWT1JLNUNZSUk9IiwKICAgICJwYWNrYWdlcy92aXAucG5nIjogImlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFBRUFBQUFCQ0FRQUFBQzFIQXdDQUFBQUMwbEVRVlI0Mm1QOC94OEFBd01DQU8rakJ2OEFBQUFBU1VWT1JLNUNZSUk9IgogIH0KfQo=" download="example-site.json"><?= tr('Download an example', 'Örnek indir') ?></a></small>
+<small id="sample" hidden><a href="data:application/json;base64,ewogICJmb3JtYXQiOiAiem9uZWx5LmN1c3RvbS52MSIsCiAgInNvdXJjZSI6ICJodHRwczovL3NvdXJjZS5leGFtcGxlIiwKICAic2V0dGluZ3MiOiB7CiAgICAibmFtZSI6ICJFeGFtcGxlIFN0b3JlIiwKICAgICJzbG9nYW4iOiAiU3RvcmUgYW5kIGNvbW11bml0eSIsCiAgICAiZGVzY3JpcHRpb24iOiAiRXhhbXBsZSBzaXRlIiwKICAgICJsb2NhbGUiOiAiZW5fVVMiLAogICAgImxvZ28iOiAiYnJhbmQvbG9nby5wbmciLAogICAgImljb24iOiAiYnJhbmQvbG9nby5wbmciLAogICAgInVzZXNTaXRlTW9uZXkiOiB0cnVlCiAgfSwKICAidGFibGVzIjogewogICAgInVzZXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAibmFtZSI6ICJFeGFtcGxlUGxheWVyIiwKICAgICAgICAiZW1haWwiOiAicGxheWVyQGV4YW1wbGUuaW52YWxpZCIsCiAgICAgICAgIm1vbmV5IjogNDAsCiAgICAgICAgImNyZWF0ZWRfYXQiOiAiMjAyNS0xMS0yOVQxMjowMDowMFoiCiAgICAgIH0KICAgIF0sCiAgICAic2hvcF9jYXRlZ29yaWVzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAibmFtZSI6ICJQYWNrYWdlcyIsCiAgICAgICAgInNsdWciOiAicGFja2FnZXMiLAogICAgICAgICJpc19lbmFibGVkIjogdHJ1ZQogICAgICB9CiAgICBdLAogICAgInNob3BfcGFja2FnZXMiOiBbCiAgICAgIHsKICAgICAgICAiaWQiOiAxLAogICAgICAgICJjYXRlZ29yeV9pZCI6IDEsCiAgICAgICAgIm5hbWUiOiAiVklQIiwKICAgICAgICAicHJpY2UiOiAyNSwKICAgICAgICAiaW1hZ2UiOiAidmlwLnBuZyIsCiAgICAgICAgImRlc2NyaXB0aW9uIjogIjxwPlZJUCBtZW1iZXJzaGlwPC9wPiIsCiAgICAgICAgImlzX2VuYWJsZWQiOiB0cnVlCiAgICAgIH0KICAgIF0sCiAgICAic2hvcF9wYXltZW50cyI6IFsKICAgICAgewogICAgICAgICJpZCI6IDEsCiAgICAgICAgInVzZXJfaWQiOiAxLAogICAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgICAiY3VycmVuY3kiOiAiVFJZIiwKICAgICAgICAicHJpY2UiOiAiMjUuMDAiLAogICAgICAgICJjcmVhdGVkX2F0IjogIjIwMjUtMTEtMjlUMTM6MDA6MDBaIgogICAgICB9CiAgICBdLAogICAgInNob3BfcGF5bWVudF9pdGVtcyI6IFsKICAgICAgewogICAgICAgICJpZCI6IDEsCiAgICAgICAgInBheW1lbnRfaWQiOiAxLAogICAgICAgICJidXlhYmxlX2lkIjogMSwKICAgICAgICAiYnV5YWJsZV90eXBlIjogInNob3AucGFja2FnZXMiLAogICAgICAgICJuYW1lIjogIlZJUCIsCiAgICAgICAgInF1YW50aXR5IjogMSwKICAgICAgICAicHJpY2UiOiAiMjUuMDAiCiAgICAgIH0KICAgIF0KICB9LAogICJtZWRpYSI6IHsKICAgICJicmFuZC9sb2dvLnBuZyI6ICJpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBQUVBQUFBQkNBUUFBQUMxSEF3Q0FBQUFDMGxFUVZSNDJtUDgveDhBQXdNQ0FPK2pCdjhBQUFBQVNVVk9SSzVDWUlJPSIsCiAgICAicG9zdHMva2FwYWsucG5nIjogImlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFBRUFBQUFCQ0FRQUFBQzFIQXdDQUFBQUMwbEVRVlI0Mm1QOC94OEFBd01DQU8rakJ2OEFBQUFBU1VWT1JLNUNZSUk9IiwKICAgICJwYWNrYWdlcy92aXAucG5nIjogImlWQk9SdzBLR2dvQUFBQU5TVWhFVWdBQUFBRUFBQUFCQ0FRQUFBQzFIQXdDQUFBQUMwbEVRVlI0Mm1QOC94OEFBd01DQU8rakJ2OEFBQUFBU1VWT1JLNUNZSUk9IgogIH0KfQo=" download="example-site.json"><?= labelFor('example') ?></a></small>
 </div>
-<div id="historyBox" hidden><label for="history">LeaderOS · history.json (<?= tr('optional', 'isteğe bağlı') ?>)</label><input class="form-control form-control-solid" id="history" type="file" accept=".json"></div>
-<label id="fileChoice" class="choice" hidden><input type="checkbox" id="fromFile"><?= tr('Use a file export', 'Dosyadan aktar') ?></label>
-<details><summary><?= tr('Destination settings', 'Hedef site ayarları') ?></summary>
-<label for="game"><?= tr('Game', 'Oyun') ?></label><select class="form-control form-control-solid" id="game">
+<div id="historyBox" hidden><label for="history">LeaderOS · history.json (<?= labelFor('optional') ?>)</label><input class="form-control form-control-solid" id="history" type="file" accept=".json"></div>
+<label id="fileChoice" class="choice" hidden><input type="checkbox" id="fromFile"><?= labelFor('fromFile') ?></label>
+<details><summary><?= labelFor('destination') ?></summary>
+<label for="game"><?= labelFor('game') ?></label><select class="form-control form-control-solid" id="game">
 <?php foreach (['minecraft','fivem','gtavi','hytale','roblox','csgo','rust','arksurvival','garrysmod','unturned','other'] as $game): ?>
-<option value="<?= $game ?>"><?= ucfirst($game) ?></option>
+<option value="<?= $game ?>"><?= $game === 'other' ? labelFor('other') : ucfirst($game) ?></option>
 <?php endforeach; ?></select>
-<label for="editor"><?= tr('Editor username', 'Yayıncı kullanıcı adı') ?></label><input class="form-control form-control-solid" id="editor" autocomplete="off" placeholder="<?= tr('First installed account', 'İlk kurulan hesap') ?>">
+<label for="editor"><?= labelFor('editor') ?></label><input class="form-control form-control-solid" id="editor" autocomplete="off" placeholder="<?= labelFor('first') ?>">
 </details>
 <button type="submit" hidden></button>
 </form>
 <form id="review" hidden>
-<h1><?= tr('Review the transfer', 'Aktarımı inceleyin') ?></h1>
-<p id="from"></p>
+<h1><?= labelFor('review') ?></h1>
+<p dir="ltr" id="from"></p>
 <div id="counts"></div>
 <details id="warningBox"><summary id="warningCount"></summary><ol id="warnings"></ol></details>
 <div id="mapping" hidden>
-<p><?= tr('Set prices in site credits. Delivery commands and role rules require manual setup after import.', 'Fiyatları site kredisi olarak belirleyin. Aktarımdan sonra teslimat komutlarını ve rol kurallarını panelden ayarlayın.') ?></p>
+<p><?= labelFor('pricing') ?></p>
 <div id="prices"></div>
-<label class="choice"><input id="manual" type="checkbox"><?= tr('I reviewed prices and will configure delivery and roles.', 'Fiyatları kontrol ettim. Teslimatı ve rolleri kendim ayarlayacağım.') ?></label>
+<label class="choice"><input id="manual" type="checkbox"><?= labelFor('manual') ?></label>
 </div>
 <div id="confirmation" hidden>
-<p id="destination"></p>
-<label class="choice"><input type="checkbox" id="backup"><?= tr('I backed up the database and images. Import and remove the migration tool on success.', 'Yedeğimi aldım. Aktarımı onaylıyorum. Başarıyla tamamlandığında aktarım aracı silinsin.') ?></label>
+<p dir="auto" id="destination"></p>
+<label class="choice"><input type="checkbox" id="backup"><?= labelFor('backup') ?></label>
 </div>
 <button type="submit" hidden></button>
 </form>
-<section id="done" hidden><h1><?= tr('Transfer verified', 'Aktarım doğrulandı') ?></h1>
+<section id="done" hidden><h1><?= labelFor('verified') ?></h1>
 <p id="result"></p>
 <p id="finished"></p>
 </section>
@@ -4551,10 +6179,11 @@ function renderWizard(string $nonce): void
 </div>
 <script nonce="<?= $nonce ?>" type="module">
 <?php
+    echo 'const ZM_I18N = ', json_encode(ZM_TEXT[$language], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), ";\n";
     echo <<<'ZONELY_JS'
 var csrf = document.querySelector('meta[name="csrf"]').content;
 var $ = (id3) => document.getElementById(id3);
-var t = (en, tr) => document.documentElement.lang === "tr" ? tr : en;
+var t = (key) => ZM_I18N[key] ?? ZM_I18N.failure;
 var note = (text2) => {
   $("note").textContent = text2;
 };
@@ -4584,7 +6213,7 @@ async function api(action, data = {}, headers = {}, signal) {
     return { status, ok: status >= 200 && status < 300, body: response.body };
   }
   const result = await response.json().catch(() => null);
-  if (!result || !response.ok || result.error) throw new Error(result?.error || t("Request failed. Check your PHP limits and reload.", "İşlem tamamlanamadı. PHP sınırlarını kontrol edip sayfayı yenileyin."));
+  if (!result || !response.ok || result.error) throw new Error(result?.error || t("request"));
   return result;
 }
 async function start(provider, host) {
@@ -4595,9 +6224,9 @@ async function start(provider, host) {
 async function source(url, options = {}) {
   const headers = options.headers || {};
   if (url.protocol !== "https:" || url.port || url.username || url.password)
-    throw new Error("Use a public HTTPS address.");
+    throw new Error(t("domain"));
   url.hash = "";
-  note(t("Reading source", "Kaynak okunuyor") + " · " + ++requests);
+  note(t("reading") + " · " + ++requests);
   return api("fetch", { url: url.href, method: options.method || "GET", headers }, {}, options.signal);
 }
 var Buffer = class _Buffer extends Uint8Array {
@@ -4645,7 +6274,7 @@ async function writeFile(path, data) {
     currentManifest = JSON.parse(data);
     return;
   }
-  if (!/^bundle\/media\/[a-f0-9]{64}\.(png|jpg|gif|webp|ico)$/.test(path)) throw new Error("Invalid media name.");
+  if (!/^bundle\/media\/[a-f0-9]{64}\.(png|jpg|gif|webp|ico)$/.test(path)) throw new Error(t("image"));
   await upload(path.slice(7), data);
 }
 async function upload(name, data) {
@@ -7431,18 +9060,51 @@ async function stageTebexHeadless(siteUrl, root, { apiKey, fetcher, signal, maxT
   return { output, manifest: manifest2 };
 }
 
+var number = new Intl.NumberFormat(document.documentElement.lang);
 var local = ["custom", "azuriom", "namelessmc", "minexon", "blysis"];
 var maps = ["azuriom", "tebex", "paynow", "minestorecms", "craftingstore", "crafter"];
 var external = ["crafter", "paynow", "minestorecms", "craftingstore"];
 var step = $("login") ? "login" : "setup";
 var busy = false;
+function explain(error) {
+  const msg = String(error?.message || "");
+  if (Object.values(ZM_I18N).includes(msg)) return msg;
+  if (error instanceof SyntaxError || /json|export|history|schema|file format|manifest/i.test(msg)) return t("json");
+  if (/invalid url|domain|public HTTPS/i.test(msg)) return t("domain");
+  if (/large|limit|size|exceed/i.test(msg)) return t("limits");
+  if (/image|media|base64/i.test(msg)) return t("image");
+  if (/credential|token|api|key|http|network|fetch|request|source|store|timeout|connect|authori[sz]/i.test(msg)) return t("sourceError");
+  if (/price|credit/i.test(msg)) return t("price");
+  if (/duplicate|conflict|collision/i.test(msg)) return t("conflict");
+  return t("failure");
+}
+function warningText(row) {
+  const reason = String(row.reason || "");
+  const cat = String(row.record || "");
+  const code = [
+    [/reset|password/, "reset"],
+    [/image|picture|base64/, "image"],
+    [/balance|wallet/, "balance"],
+    [/permission|restricted|cannot read|authorized|unauthori[sz]ed|forbidden/, "access"],
+    [/deliver|recurring|role/, "delivery"],
+    [/price|credit/, "price"],
+    [/mapping|identity/, "mapping"],
+    [/locale|language/, "language"],
+    [/limit/, "limits"]
+  ].find(([pattern]) => pattern.test(reason.toLowerCase()))?.[1] || "skipped";
+  const id3 = cat.replace(
+    /^(?:account|members?|customers?|product|orders?|categories|image|payment|players|balance|products|history|pages?|forum|subscriptions|payments|store|support|site|store-wallet)(?=:|$)/i,
+    (part) => t({ members: "members", account: "members", member: "members", customers: "members", customer: "members", players: "members", products: "products", product: "products", categories: "categories", image: "images", order: "orders", orders: "orders", payment: "orders", payments: "orders" }[part] || "other")
+  );
+  return [id3, t(code)].filter(Boolean).join(" · ");
+}
 function show(name) {
   step = name;
   for (const el of ["login", "setup", "review", "done"]) if ($(el)) $(el).hidden = el !== name;
   $("sqInstallDynamicTitle").textContent = $(name).querySelector("h1").textContent;
   $("prev").hidden = name === "login" || name === "done";
-  $("prev").textContent = name === "setup" ? t("Close", "Kapat") : t("Previous step", "Önceki Adım");
-  $("next").textContent = { login: t("Next step", "Diğer Adım"), setup: t("Preview", "Önizle"), review: t("Check transfer", "Aktarımı kontrol et"), done: t("Go to site", "Siteye git") }[name];
+  $("prev").textContent = name === "setup" ? t("close") : t("back");
+  $("next").textContent = { login: t("next"), setup: t("preview"), review: t("check"), done: t("visit") }[name];
   window.scrollTo(0, 0);
 }
 function fields() {
@@ -7456,8 +9118,8 @@ function fields() {
   $("legacy").required = file;
   $("historyBox").hidden = p !== "leaderos";
   $("sample").hidden = p !== "custom";
-  $("keylabel").textContent = p === "crafter" ? t("Crafter Apps token (optional)", "Crafter Apps anahtarı (isteğe bağlı)") : p === "paynow" ? "Store ID:API Key" : p === "tebex" ? "Headless token" : t("API key", "API anahtarı");
-  $("help").textContent = p === "crafter" ? t("Only public content is imported without a token. Accounts and orders require authorized access.", "Anahtarsız yalnızca herkese açık içerikleri alabilirsiniz. Üyeler ve siparişler için yetki gerekir.") : "";
+  $("keylabel").textContent = p === "crafter" ? t("crafter") : p === "paynow" ? t("storeId") + ":" + t("api") : p === "tebex" ? t("headless") : t("api");
+  $("help").textContent = p === "crafter" ? t("scope") : "";
   $("key").value = "";
 }
 async function task(fn) {
@@ -7471,7 +9133,7 @@ async function task(fn) {
     await fn();
   } catch (error) {
     $("note").classList.add("error");
-    note(error instanceof SyntaxError ? t("Check the JSON file and source address.", "JSON dosyasını ve kaynak adresini kontrol edin.") : String(error.message || "Transfer stopped.").slice(0, 250));
+    note(error instanceof SyntaxError ? t("json") : explain(error));
     $("note").scrollIntoView({ block: "nearest" });
   } finally {
     controls.forEach((c) => c.disabled = false);
@@ -7479,13 +9141,14 @@ async function task(fn) {
   }
 }
 function originOf(value) {
+  if (typeof value !== "string" || !value.trim()) throw new Error(t("domain"));
   const url = new URL(/^https?:\/\//i.test(value) ? value : "https://" + value);
   if (url.pathname !== "/" || url.port || url.username || url.password || url.search || url.hash || !/^https?:$/.test(url.protocol))
-    throw new Error(t("Use only the old domain.", "Sadece eski sitenin alan adını yazın."));
+    throw new Error(t("domain"));
   return new URL("https://" + url.hostname);
 }
 async function readJson(file) {
-  if (!file || file.size > 12582912) throw new Error(t("Select a JSON export up to 12 MiB.", "En fazla 12 MB boyutunda bir JSON dosyası seçin."));
+  if (!file || file.size > 12582912) throw new Error(t("size"));
   return JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
 }
 async function prepare() {
@@ -7494,7 +9157,7 @@ async function prepare() {
   const origin = originOf(file ? file.source : $("host").value.trim());
   const key = $("key").value.trim();
   const options = { fetcher: source, signal: AbortSignal.timeout(9e5), apiKey: key, maxTotalBytes: 268435456, allowExternalImages: true };
-  note(t("Reading source…", "Kaynak okunuyor…"));
+  note(t("reading"));
   await start(provider, origin.hostname);
   if (file && provider !== "craftingstore") {
     await stageAzuriomPackage(origin, "", JSON.stringify(file), provider);
@@ -7511,10 +9174,10 @@ async function prepare() {
     await capture(origin.href, "", options);
   }
   const data = manifest();
-  if (!data || data.source !== origin.origin) throw new Error("The export belongs to another site.");
+  if (!data || data.source !== origin.origin) throw new Error(t("json"));
   if (provider === "leaderos" && $("history").files[0]) {
     const history2 = await readJson($("history").files[0]);
-    if (history2.source !== data.source || history2.version !== 1 || data.privateHistory) throw new Error("Check history.json.");
+    if (history2.source !== data.source || history2.version !== 1 || data.privateHistory) throw new Error(t("json"));
     data.privateHistory = history2;
   }
   for (const group of [data.privateHistory, data.crafterPrivateHistory]) {
@@ -7526,25 +9189,25 @@ async function prepare() {
   $("counts").replaceChildren();
   const history = data.privateHistory || data.crafterPrivateHistory || {};
   const stats = [
-    [t("Members", "Üye"), history.accounts?.length || 0],
-    [t("Categories", "Kategori"), data.rows.productcategories.length],
-    [t("Products", "Ürün"), data.rows.products.length],
-    [t("Orders", "Sipariş"), (history.orders?.length || 0) + (data.externalHistory?.orders?.length || 0)],
-    [t("Images", "Görsel"), data.mediaFiles.length]
+    [t("members"), history.accounts?.length || 0],
+    [t("categories"), data.rows.productcategories.length],
+    [t("products"), data.rows.products.length],
+    [t("orders"), (history.orders?.length || 0) + (data.externalHistory?.orders?.length || 0)],
+    [t("images"), data.mediaFiles.length]
   ];
   for (const [label, count] of stats) {
     const el = document.createElement("div"), n = document.createElement("strong");
-    n.textContent = count;
+    n.textContent = number.format(count);
     el.append(n, label);
     $("counts").append(el);
   }
   const warnings = data.warnings || [];
   $("warnings").replaceChildren();
   $("warningBox").hidden = !warnings.length;
-  $("warningCount").textContent = t("Review warnings", "İncelenecek uyarılar") + " (" + warnings.length + ")";
+  $("warningCount").textContent = t("reviewWarnings") + " (" + number.format(warnings.length) + ")";
   for (const row of warnings.slice(0, 100)) {
     const item = document.createElement("li");
-    item.textContent = [row.record, row.reason].filter(Boolean).join(" · ").slice(0, 275);
+    item.textContent = warningText(row).slice(0, 400);
     $("warnings").append(item);
   }
   const needs = maps.includes(provider) || provider === "namelessmc" && !!data.azuriomReview?.storeWallets;
@@ -7572,22 +9235,22 @@ function resetReview() {
   $("confirmation").hidden = true;
   $("backup").checked = false;
   $("backup").required = false;
-  $("next").textContent = t("Check transfer", "Aktarımı kontrol et");
+  $("next").textContent = t("check");
 }
 async function review() {
   const applying = !$("confirmation").hidden;
   const prices = Object.fromEntries([...$("prices").querySelectorAll("input")].map((i) => [i.dataset.id, Number(i.value)]));
-  note(applying ? t("Importing…", "Aktarılıyor…") : t("Checking…", "Kontrol ediliyor…"));
+  note(applying ? t("importing") : t("checking"));
   const result = await api(applying ? "apply" : "review", { prices, manual: $("manual").checked, game: $("game").value, editor: $("editor").value.trim(), backup: $("backup").checked });
   if (applying) {
-    $("result").textContent = t("Verified records", "Doğrulanan kayıtlar") + " · " + Object.values(result.counts).reduce((sum, x) => sum + Number(x), 0) + "   /   " + t("Warnings", "Uyarılar") + " · " + result.warnings;
-    $("finished").textContent = result.removed ? t("The migrate folder was removed. Check your site before reopening the store.", "migrate klasörü silindi. Mağazayı açmadan önce sitenizi kontrol edin.") : result.toolRemoved ? t("The tool was removed. The migrate folder and any other files are still in place.", "Aktarım aracı silindi. migrate klasörü ve içindeki diğer dosyalar korundu.") : t("Import complete. The tool is locked. Delete migrate/setup.php in File Manager.", "Aktarım tamamlandı. Araç kilitlendi. Dosya yöneticisinden migrate/setup.php dosyasını silin.");
+    $("result").textContent = t("records") + " · " + number.format(Object.values(result.counts).reduce((sum, x) => sum + Number(x), 0)) + "   /   " + t("warnings") + " · " + number.format(result.warnings);
+    $("finished").textContent = result.removed ? t("removed") : result.toolRemoved ? t("kept") : t("locked");
     show("done");
   } else {
     $("destination").textContent = result.domain + " · " + result.editor;
     $("confirmation").hidden = false;
     $("backup").required = true;
-    $("next").textContent = t("Import", "Aktarımı başlat");
+    $("next").textContent = t("import");
     $("confirmation").scrollIntoView({ block: "center" });
   }
   note("");
