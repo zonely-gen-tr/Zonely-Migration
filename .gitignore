@@ -1,0 +1,9 @@
+*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/README.md
+!/docs/
+!/docs/preview.png
+!/migrate/
+!/migrate/setup.php
